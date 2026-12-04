@@ -8,11 +8,11 @@ export class AdministradorEnt {
 export class ReservaEnt {
   id?: number;
   numeroAsiento: number = 0;
-  fechaReserva?: string;
-  estado?: string;
-  totalPagar?: number;
-  usuario?: { cc: string; nombre: string };
-  viaje?: { id: number; precio?: number };
+  fechaReserva: Date = new Date();
+  estado: string = 'pendiente';
+  totalPagar: number = 0;
+  usuario?: { cc: string; nombre: string; apellido: string; telefono: string };
+  viaje?: { id: number; fecha: string; horaSalida: string; lugarSalida: string; precio: number; automovil?: string; itinerarios?: any[] };
   administrador?: { id: number; nombre: string };
 }
 
@@ -21,6 +21,8 @@ export class ViajeEnt {
   fecha: string = '';
   horaSalida: string = '';
   precio: number = 0;
+  estado: string = 'activo';
   lugarSalida: string = '';
-  estado?: string;
+  automovil?: { id: number; placa: string };
+  itinerarios?: any[];
 }

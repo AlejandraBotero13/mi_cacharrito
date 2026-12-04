@@ -1,6 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, HostListener } from '@angular/core';
+import { Component, OnInit, HostListener, signal } from '@angular/core';
 import { Router, NavigationEnd, RouterLink } from '@angular/router';
+
+type UserType = 'none' | 'admin';
 
 @Component({
   selector: 'app-navegacion',
@@ -10,13 +12,13 @@ import { Router, NavigationEnd, RouterLink } from '@angular/router';
   styleUrl: './navegacion.css',
 })
 export class Navegacion implements OnInit {
-  menuAbierto: boolean = false;
-  perfilAbierto: boolean = false;
-  isLoggedIn = false;
-  adminNombre = '';
-  adminIniciales = '';
+  menuAbierto = signal(false);
+  perfilAbierto = signal(false);
+  userType = signal<UserType>('none');
+  userNombre = signal('');
+  userIniciales = signal('');
 
-  constructor(private router: Router) {}
+  constructor(public router: Router) {}
 
   ngOnInit() {
     this.actualizarEstadoLogin();
@@ -28,42 +30,52 @@ export class Navegacion implements OnInit {
   }
 
   actualizarEstadoLogin() {
-    const raw = localStorage.getItem('adminLogueado');
-    if (raw) {
-      const admin = JSON.parse(raw);
-      this.isLoggedIn = true;
-      this.adminNombre = admin.nombre || admin.usuario || 'Admin';
-      // Iniciales: primeras letras de cada palabra (máx 2)
-      this.adminIniciales = this.adminNombre
-        .split(' ')
-        .slice(0, 2)
-        .map((p: string) => p[0]?.toUpperCase() || '')
-        .join('');
-    } else {
-      this.isLoggedIn = false;
-      this.adminNombre = '';
-      this.adminIniciales = '';
+    // Verificar admin
+    const adminRaw = localStorage.getItem('adminLogueado');
+    if (adminRaw) {
+      const admin = JSON.parse(adminRaw);
+      this.userType.set('admin');
+      this.userNombre.set(admin.nombre || admin.usuario || 'Admin');
+      this.userIniciales.set(this.obtenerIniciales(this.userNombre()));
+      return;
     }
+
+    // Sin sesión admin
+    this.userType.set('none');
+    this.userNombre.set('');
+    this.userIniciales.set('');
+  }
+
+  obtenerIniciales(nombre: string): string {
+    return nombre
+      .split(' ')
+      .slice(0, 2)
+      .map((p: string) => p[0]?.toUpperCase() || '')
+      .join('');
+  }
+
+  toggleMenu() {
+    this.menuAbierto.update(v => !v);
   }
 
   togglePerfil(event: Event) {
     event.stopPropagation();
-    this.perfilAbierto = !this.perfilAbierto;
+    this.perfilAbierto.update(v => !v);
   }
 
   @HostListener('document:click')
   cerrarPerfil() {
-    this.perfilAbierto = false;
+    this.perfilAbierto.set(false);
   }
 
   logout() {
     localStorage.removeItem('adminLogueado');
     this.actualizarEstadoLogin();
-    this.perfilAbierto = false;
-    this.router.navigate(['/login-admin']);
+    this.perfilAbierto.set(false);
+    this.router.navigate(['/']);
   }
 
-  goToLogin() {
+  irALogin() {
     this.router.navigate(['/login-admin']);
   }
 }

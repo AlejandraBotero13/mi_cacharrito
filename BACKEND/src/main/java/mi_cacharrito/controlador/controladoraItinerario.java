@@ -48,19 +48,6 @@ public class controladoraItinerario {
 
 
 
-    @PostMapping("/agregarDestino")
-    public ResponseEntity<?> agregarDestino(@RequestParam("idViaje") int idViaje, @RequestParam("idDestino") int idDestino, @RequestParam("orden") short orden) {
-        Optional<Viaje> viaje = repositorioViaje.findById(idViaje);
-        Optional<Destino> destino = repositorioDestino.findById(idDestino);
-        if (viaje.isEmpty() || destino.isEmpty()) {
-            return ResponseEntity.status(404).body("Viaje o Destino no encontrado");
-        }
-        Itinerario it = new Itinerario(orden, destino.get(), viaje.get());
-        repositorioItinerario.save(it);
-        return ResponseEntity.ok(it);
-    }
-
-
     @GetMapping("/listarDestinos")
     public ResponseEntity<?> listarDestinos(@RequestParam("idViaje") int idViaje) {
         List<Itinerario> lista = repositorioItinerario.findByViaje_Id(idViaje);

@@ -1,471 +1,344 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap');
+/* ========================================
+   AUTOMOVILES COMPONENT STYLES
+   Uses global design system from styles.css (Terminal Nocturna)
+   ======================================== */
 
-/* ===============================================
-   VARIABLES
-   =============================================== */
-:root {
-    --primario: #1a6b4a;
-    --primario-dark: #0f4a32;
-    --primario-light: #e8f5ef;
-    --acento: #f0a500;
-    --acento-dark: #c47e00;
-    --texto: #1a2c1e;
-    --texto-sec: #4a6b52;
-    --borde: #d4e8da;
-    --fondo: #f4faf6;
-    --blanco: #ffffff;
-    --sombra: rgba(26, 107, 74, 0.08);
+.automoviles-container {
+  padding: var(--space-6);
 }
 
-/* ===============================================
-   CONTENEDOR PRINCIPAL
-   =============================================== */
-.container {
-    padding: 2rem;
-    background: var(--fondo);
-    min-height: 100vh;
-    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
 }
 
-h1 {
-    font-size: 1.6rem;
-    font-weight: 600;
-    color: var(--primario-dark);
-    letter-spacing: 0.3px;
-    margin-bottom: 0.5rem;
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
-hr {
-    border: none;
-    border-top: 1px solid var(--borde);
-    margin: 1rem 0;
+.page-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
 }
 
-/* ===============================================
-   BARRA DE BÚSQUEDA Y ACCIONES
-   =============================================== */
-.busqueda-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    gap: 1rem;
-    flex-wrap: wrap;
+/* Search & Filter */
+.search-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  background: var(--bg-card);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-lg);
 }
 
-.busqueda-container .btn-primary {
-    background: linear-gradient(135deg, var(--primario) 0%, var(--primario-dark) 100%);
-    color: var(--blanco);
-    border: none;
-    font-weight: 600;
-    padding: 0.6rem 1.5rem;
-    border-radius: 40px;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: 0.2s;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: inherit;
+.search-box {
+  flex: 1;
+  min-width: 280px;
 }
 
-.busqueda-container .btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(26, 107, 74, 0.3);
+.search-input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-10);
+  font-size: 0.875rem;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-full);
+  background: var(--bg-input);
+  color: var(--bg-night);
+  transition: all var(--transition-fast);
 }
 
-.search-group {
-    display: flex;
-    align-items: stretch;
-    background: var(--blanco);
-    border-radius: 40px;
-    overflow: hidden;
-    box-shadow: 0 1px 3px var(--sombra);
-    border: 1px solid var(--borde);
+.search-input:focus {
+  outline: none;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px rgba(0, 242, 251, 0.2);
 }
 
-.search-group input {
-    background: var(--blanco);
-    border: none;
-    padding: 0.5rem 1rem;
-    font-size: 0.85rem;
-    font-family: inherit;
-    width: 220px;
-    outline: none;
-    border-radius: 40px 0 0 40px;
-    color: var(--texto);
+.filter-group {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
 }
 
-.search-group input::placeholder {
-    color: #a0b8a8;
+.date-input {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  background: var(--bg-input);
+  color: var(--bg-night);
 }
 
-.search-group input:focus {
-    box-shadow: inset 0 0 0 2px rgba(26, 107, 74, 0.2);
+/* Table */
+.table-wrapper {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--divider);
+  overflow: hidden;
 }
 
-.search-group button {
-    background: linear-gradient(135deg, var(--primario) 0%, var(--primario-dark) 100%);
-    border: none;
-    padding: 0.5rem 1.2rem;
-    font-weight: 500;
-    font-size: 0.85rem;
-    color: var(--blanco);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    cursor: pointer;
-    transition: 0.2s;
-    font-family: inherit;
-    border-radius: 0 40px 40px 0;
+.table {
+  width: 100%;
+  border-collapse: collapse;
 }
 
-.search-group button:hover {
-    background: linear-gradient(135deg, var(--primario-dark) 0%, var(--primario) 100%);
-    transform: translateY(-1px);
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--divider);
 }
 
-.search-group button svg {
-    fill: var(--blanco);
+.table th {
+  background: var(--bg-elevated);
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
-/* ===============================================
-   CONTENEDOR TABLA
-   =============================================== */
-.contenedor-tabla {
-    margin-top: 1rem;
+.table tbody tr {
+  transition: background var(--transition-fast);
 }
 
-/* ===============================================
-   TABLA
-   =============================================== */
-table {
-    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    background: var(--blanco);
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: 0 5px 20px var(--sombra);
-    font-size: 0.95rem;
+.table tbody tr:hover {
+  background: var(--bg-elevated);
 }
 
-th {
-    background: linear-gradient(135deg, var(--primario) 0%, var(--primario-dark) 100%);
-    color: var(--blanco);
-    padding: 1rem 1.2rem;
-    font-weight: 600;
-    font-size: 0.9rem;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+.table tbody tr:last-child td {
+  border-bottom: none;
 }
 
-td {
-    padding: 1rem 1.2rem;
-    background-color: var(--blanco);
-    border-bottom: 1px solid #edf5f0;
-    color: var(--texto);
-    transition: all 0.2s ease;
+/* Action buttons in table */
+.action-buttons {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
 }
 
-tr:last-child td {
-    border-bottom: none;
+.btn-icon-sm {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--divider);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
 }
 
-tr:hover td {
-    background-color: var(--primario-light);
-    transform: scale(1.003);
-    box-shadow: inset 0 1px 0 var(--borde), 0 2px 6px var(--sombra);
+.btn-icon-sm:hover {
+  background: var(--primary-cyan);
+  border-color: var(--primary-cyan);
+  color: var(--text-on-primary);
 }
 
-tr:nth-child(even) td {
-    background-color: #fafcfb;
+/* Badges - Terminal Nocturna */
+.estado-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  text-transform: capitalize;
 }
 
-td:last-child,
-th:last-child {
-    text-align: center;
+.estado-disponible { background: var(--success-bg); color: var(--success-green); }
+.estado-viaje { background: var(--warning-bg); color: var(--warning-amber); }
+
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  flex-wrap: wrap;
 }
 
-td:first-child {
-    font-weight: 500;
-    color: var(--primario-dark);
+.pagination-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 var(--space-3);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
 }
 
-/* ===============================================
-   BOTONES DE ACCIÓN EN TABLA
-   =============================================== */
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.35rem 0.75rem;
-    border-radius: 8px;
-    font-size: 0.82rem;
-    font-weight: 500;
-    cursor: pointer;
-    border: 1px solid transparent;
-    transition: all 0.2s ease;
-    font-family: inherit;
-    gap: 0.3rem;
+.pagination-btn:hover:not(:disabled) {
+  background: var(--bg-elevated);
+  border-color: var(--primary-cyan);
+  color: var(--primary-cyan);
 }
 
-.btn-danger {
-    background-color: #fff0f0;
-    color: #c0392b;
-    border-color: #f5c6c6;
+.pagination-btn.active {
+  background: var(--primary-cyan);
+  color: var(--text-on-primary);
+  border-color: var(--primary-cyan);
+  box-shadow: var(--shadow-glow);
 }
 
-.btn-danger:hover {
-    background-color: #c0392b;
-    color: var(--blanco);
-    border-color: #c0392b;
+.pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
-.btn-success {
-    background-color: var(--primario-light);
-    color: var(--primario);
-    border-color: var(--borde);
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  z-index: var(--z-modal-backdrop);
+  animation: fadeIn var(--transition-fast);
 }
 
-.btn-success:hover {
-    background-color: var(--primario);
-    color: var(--blanco);
-    border-color: var(--primario);
+.modal {
+  background: var(--bg-card);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl), var(--shadow-glow);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp var(--transition-normal);
 }
 
-.btn-secondary {
-    background-color: var(--blanco);
-    color: var(--texto);
-    border-color: var(--borde);
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--divider);
+  background: var(--bg-elevated);
 }
 
-.btn-secondary:hover {
-    background-color: var(--primario-light);
-    border-color: var(--primario);
-    color: var(--primario-dark);
+.modal-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
-/* ===============================================
-   PAGINACIÓN
-   =============================================== */
-.paginado {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 2.5rem;
-    margin-bottom: 1rem;
-    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    flex-wrap: wrap;
+.modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-1);
+  color: var(--text-muted);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
 }
 
-.paginado .btn,
-.paginado .btn-secondary,
-.paginado button {
-    background: var(--blanco);
-    border: 1px solid var(--borde);
-    padding: 0.6rem 1.4rem;
-    border-radius: 40px;
-    font-weight: 500;
-    font-size: 0.85rem;
-    color: var(--texto);
-    cursor: pointer;
-    transition: all 0.25s ease;
-    box-shadow: 0 1px 2px var(--sombra);
-    letter-spacing: 0.2px;
-    min-width: 110px;
-    text-align: center;
-    line-height: 1.2;
+.modal-close:hover {
+  background: var(--bg-elevated);
+  color: var(--primary-cyan);
 }
 
-.paginado .btn:hover:not(:disabled),
-.paginado .btn-secondary:hover:not(:disabled),
-.paginado button:hover:not(:disabled) {
-    background: linear-gradient(135deg, var(--primario) 0%, var(--primario-dark) 100%);
-    border-color: transparent;
-    color: var(--blanco);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(26, 107, 74, 0.25);
+.modal-body {
+  padding: var(--space-5);
 }
 
-.paginado .btn:active:not(:disabled),
-.paginado .btn-secondary:active:not(:disabled),
-.paginado button:active:not(:disabled) {
-    transform: translateY(1px);
-    box-shadow: 0 2px 4px var(--sombra);
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--divider);
+  background: var(--bg-elevated);
 }
 
-.paginado .btn:disabled,
-.paginado .btn-secondary:disabled,
-.paginado button:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-    background: #f0f7f3;
-    color: #8aab96;
-    border-color: var(--borde);
-    transform: none;
-    box-shadow: none;
+/* Form */
+.form-group {
+  margin-bottom: var(--space-4);
 }
 
-.paginado .btn:focus-visible,
-.paginado .btn-secondary:focus-visible,
-.paginado button:focus-visible {
-    outline: 2px solid var(--primario);
-    outline-offset: 2px;
-    border-radius: 40px;
-}
-
-.paginado span {
-    background: var(--primario-light);
-    padding: 0.5rem 1.2rem;
-    border-radius: 40px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--primario-dark);
-    border: 1px solid var(--borde);
-    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.02);
-}
-
-/* ===============================================
-   MODAL #registro
-   =============================================== */
-#registro {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 1050;
-    justify-content: center;
-    align-items: center;
-}
-
-#registro .modal-dialog {
-    width: 90%;
-    max-width: 500px;
-    margin: auto;
-}
-
-#registro .modal-content {
-    background: var(--blanco);
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
-}
-
-#registro .modal-header {
-    background: linear-gradient(135deg, var(--primario) 0%, var(--primario-dark) 100%);
-    color: var(--blanco);
-    padding: 1.2rem 1.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-#registro .modal-title {
-    font-size: 1.1rem;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    margin: 0;
-}
-
-#registro .btn-close {
-    filter: invert(1);
-    opacity: 0.9;
-    cursor: pointer;
-    background: none;
-    border: none;
-}
-
-#registro .btn-close:hover {
-    opacity: 1;
-}
-
-#registro .modal-body {
-    padding: 1.5rem;
-}
-
-#registro .modal-footer {
-    padding: 1rem 1.5rem;
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.5rem;
-    border-top: 1px solid var(--borde);
-}
-
-/* ===============================================
-   FORMULARIO DENTRO DEL MODAL
-   =============================================== */
 .form-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--texto-sec);
-    margin-bottom: 0.4rem;
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-1);
 }
 
-.form-control {
-    width: 100%;
-    padding: 0.55rem 0.9rem;
-    border: 1px solid var(--borde);
-    border-radius: 10px;
-    font-size: 0.9rem;
-    font-family: inherit;
-    color: var(--texto);
-    background: var(--blanco);
-    transition: border-color 0.2s, box-shadow 0.2s;
-    outline: none;
+.form-input,
+.form-select {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--bg-night);
+  background: var(--bg-input);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
 }
 
-.form-control:focus {
-    border-color: var(--primario);
-    box-shadow: 0 0 0 3px rgba(26, 107, 74, 0.12);
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px rgba(0, 242, 251, 0.2);
 }
 
-.mb-3 {
-    margin-bottom: 1rem;
+/* Viajes Modal */
+.viajes-modal .modal {
+  max-width: 700px;
 }
 
-/* ===============================================
-   BOTONES PRIMARIO Y SECUNDARIO EN MODAL
-   =============================================== */
-#registro .btn-primary {
-    background: linear-gradient(135deg, var(--primario) 0%, var(--primario-dark) 100%);
-    color: var(--blanco);
-    border: none;
-    padding: 0.55rem 1.4rem;
-    border-radius: 40px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    transition: 0.2s;
+.viajes-table {
+  font-size: 0.8125rem;
 }
 
-#registro .btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(26, 107, 74, 0.3);
+.viajes-table th,
+.viajes-table td {
+  padding: var(--space-2) var(--space-3);
 }
 
-#registro .btn-secondary {
-    background: var(--blanco);
-    color: var(--texto-sec);
-    border: 1px solid var(--borde);
-    padding: 0.55rem 1.4rem;
-    border-radius: 40px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    cursor: pointer;
-    font-family: inherit;
-    transition: 0.2s;
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-#registro .btn-secondary:hover {
-    background: var(--primario-light);
-    border-color: var(--primario);
-    color: var(--primario-dark);
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .automoviles-container { padding: var(--space-4); }
+  .page-header { flex-direction: column; align-items: flex-start; }
+  .search-filter-bar { flex-direction: column; align-items: stretch; }
+  .filter-group { flex-direction: column; }
+  .table-wrapper { margin: 0 calc(var(--space-4) * -1); padding: 0 var(--space-4); }
+  .modal { margin: var(--space-2); max-height: calc(100vh - 1rem); }
 }

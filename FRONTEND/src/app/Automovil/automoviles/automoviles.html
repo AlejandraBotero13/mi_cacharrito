@@ -1,17 +1,22 @@
+<div class="automoviles-container">
+    <div class="page-header">
+        <h1 class="page-title">Lista de Automóviles</h1>
+        <div class="page-actions">
+            <button class="btn btn-primary" (click)="abrirModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M4 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0m10 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0M6 8a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2z"/>
+                </svg>
+                Registrar
+            </button>
+        </div>
+    </div>
 
-<div class="container">
-    <h1>Lista de Automóviles</h1>
-    <hr>
-    <div class="busqueda-container">
-        <button class="btn-primary" (click)="abrirModal()">
-            Registrar
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                <path d="M4 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0m10 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0M6 8a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2z"/>
-            </svg>
-        </button>
-        <div class="search-group">
-            <input type="date" [(ngModel)]="fechaBusqueda">
-            <button (click)="buscarDisponibles()">
+    <div class="search-filter-bar">
+        <div class="search-box">
+            <input type="date" [(ngModel)]="fechaBusqueda" class="search-input" placeholder="Filtrar por fecha">
+        </div>
+        <div class="filter-group">
+            <button class="btn btn-primary" (click)="buscarDisponibles()">
                 Disponibles
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                     <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
@@ -19,9 +24,9 @@
             </button>
         </div>
     </div>
-    <hr>
-    <div class="contenedor-tabla">
-        <table>
+
+    <div class="table-wrapper">
+        <table class="table">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -40,7 +45,7 @@
                         <td>{{ a.id }}</td>
                         <td>{{ a.placa }}</td>
                         <td>
-                            <span [class]="estadosPorAuto.get(a.id) === 'En viaje' ? 'badge-viaje' : 'badge-disponible'">
+                            <span class="estado-badge" [class.estado-disponible]="estadosPorAuto.get(a.id) !== 'En viaje'" [class.estado-viaje]="estadosPorAuto.get(a.id) === 'En viaje'">
                                 {{ estadosPorAuto.get(a.id) ?? '...' }}
                             </span>
                         </td>
@@ -48,90 +53,98 @@
                         <td>{{ a.modelo }}</td>
                         <td>{{ a.marca }}</td>
                         <td>
-                            <button class="btn btn-info" (click)="verViajes(a.id)">
+                            <button class="btn btn-secondary btn-icon-sm" (click)="verViajes(a.id)">
                                 {{ conteoViajes.get(a.id) ?? '...' }}
                             </button>
                         </td>
                         <td>
-                            <button class="btn btn-warning me-1" (click)="editarAutomovil(a)">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
-                                    <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
-                                    <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
-                                </svg>
-                            </button>
-                            <button class="btn btn-danger" (click)="eliminarAutomovil(a.id)">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
-                                    <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
-                                    <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
-                                </svg>
-                            </button>
+                            <div class="action-buttons">
+                                <button class="btn btn-secondary btn-icon-sm" (click)="editarAutomovil(a)" title="Editar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
+                                        <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+                                    </svg>
+                                </button>
+                                <button class="btn btn-danger btn-icon-sm" (click)="eliminarAutomovil(a.id)" title="Eliminar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+                                        <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+                                    </svg>
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 }
             </tbody>
         </table>
+    </div>
 
-        <div class="paginado">
-            <button class="btn btn-secondary" (click)="cambiarPagina(paginaActual() - 1)" [disabled]="paginaActual() === 1">
-                ⬅️ Anterior
-            </button>
-            <span>Página {{ paginaActual() }} de {{ totalPaginas() }}</span>
-            <button class="btn btn-secondary" (click)="cambiarPagina(paginaActual() + 1)" [disabled]="paginaActual() === totalPaginas()">
-                Siguiente ➡️
-            </button>
-        </div>
+    <div class="pagination">
+        <button class="pagination-btn" (click)="cambiarPagina(paginaActual() - 1)" [disabled]="paginaActual() === 1">
+            Anterior
+        </button>
+        <span class="pagination-btn active">Página {{ paginaActual() }} de {{ totalPaginas() }}</span>
+        <button class="pagination-btn" (click)="cambiarPagina(paginaActual() + 1)" [disabled]="paginaActual() === totalPaginas()">
+            Siguiente
+        </button>
     </div>
 </div>
 
 <!-- Modal registro/edición -->
-<div class="modal" id="registro" [style.display]="modalVisible ? 'flex' : 'none'">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">{{ automovil.id > 0 ? 'Actualizar Automóvil' : 'Registrar Automóvil' }}</h5>
-                <button type="button" class="btn-close" (click)="cerrarModal()"></button>
-            </div>
-            <div class="modal-body">
-                <form>
-                    <div class="mb-3">
-                        <label class="form-label">Placa</label>
-                        <input type="text" class="form-control" [(ngModel)]="automovil.placa" name="placa">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Capacidad</label>
-                        <input type="number" class="form-control" [(ngModel)]="automovil.capacidad" name="capacidad">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Modelo</label>
-                        <input type="number" class="form-control" [(ngModel)]="automovil.modelo" name="modelo">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Marca</label>
-                        <input type="text" class="form-control" [(ngModel)]="automovil.marca" name="marca">
-                    </div>
-                    <div class="modal-footer">
-                        <button class="btn btn-secondary" type="button" (click)="cerrarModal()">Cerrar</button>
-                        <button class="btn btn-primary" type="button" (click)="guardarAutomovil()">Guardar</button>
-                    </div>
-                </form>
-            </div>
+<div class="modal-overlay" [style.display]="modalVisible ? 'flex' : 'none'" (click)="cerrarModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h5 class="modal-title">{{ automovil.id > 0 ? 'Actualizar Automóvil' : 'Registrar Automóvil' }}</h5>
+            <button type="button" class="modal-close" (click)="cerrarModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form>
+                <div class="form-group">
+                    <label class="form-label">Placa</label>
+                    <input type="text" class="form-input" [(ngModel)]="automovil.placa" name="placa">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Capacidad</label>
+                    <input type="number" class="form-input" [(ngModel)]="automovil.capacidad" name="capacidad">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Modelo</label>
+                    <input type="number" class="form-input" [(ngModel)]="automovil.modelo" name="modelo">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Marca</label>
+                    <input type="text" class="form-input" [(ngModel)]="automovil.marca" name="marca">
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" (click)="cerrarModal()">Cerrar</button>
+            <button class="btn btn-primary" type="button" (click)="guardarAutomovil()">Guardar</button>
         </div>
     </div>
 </div>
 
 <!-- Modal viajes -->
-<div class="modal" id="modalViajes" [style.display]="modalViajesVisible ? 'flex' : 'none'">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Detalle de Viajes</h5>
-                <button type="button" class="btn-close" (click)="cerrarModalViajes()"></button>
-            </div>
-            <div class="modal-body">
-                @if(viajesDetalle.length === 0){
-                    <p>Este automóvil no tiene viajes registrados.</p>
-                } @else {
-                    <table>
+<div class="modal-overlay" [style.display]="modalViajesVisible ? 'flex' : 'none'" (click)="cerrarModalViajes()">
+    <div class="modal viajes-modal" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h5 class="modal-title">Detalle de Viajes</h5>
+            <button type="button" class="modal-close" (click)="cerrarModalViajes()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            @if(viajesDetalle.length === 0){
+                <p class="texto-vacio">Este automóvil no tiene viajes registrados.</p>
+            } @else {
+                <div class="table-wrapper">
+                    <table class="table viajes-table">
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -155,11 +168,11 @@
                             }
                         </tbody>
                     </table>
-                }
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary" type="button" (click)="cerrarModalViajes()">Cerrar</button>
-            </div>
+                </div>
+            }
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" (click)="cerrarModalViajes()">Cerrar</button>
         </div>
     </div>
 </div>

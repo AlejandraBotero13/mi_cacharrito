@@ -42,4 +42,8 @@ export class DestinoServ {
     const params = new HttpParams().set('id', id);
     return this.http.get(`${this.apiUrl}/obtenerInformacion`, { params, responseType: 'text' });
   }
+
+  buscarPorId(id: number): Observable<DestinoEnt> {
+    return this.http.get<DestinoEnt>(`${this.apiUrl}/buscarId`, { params: new HttpParams().set('id', id) });
+  }
 }

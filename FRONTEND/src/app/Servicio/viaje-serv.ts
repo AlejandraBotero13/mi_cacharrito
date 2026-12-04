@@ -16,15 +16,14 @@ export class ViajeServ {
   }
 
   guardarViaje(viaje: ViajeEnt): Observable<ViajeEnt> {
-    return this.http.post<ViajeEnt>(`${this.url}/crearViaje`, null, {
-      params: {
-        fecha: viaje.fecha,
-        horaSalida: viaje.horaSalida,
-        precio: viaje.precio.toString(),
-        lugarSalida: viaje.lugarSalida,
-        estado: viaje.estado
-      }
-    });
+    const params: any = {
+      fecha: viaje.fecha,
+      horaSalida: viaje.horaSalida,
+      precio: viaje.precio.toString(),
+      lugarSalida: viaje.lugarSalida
+    };
+    if (viaje.estado) params.estado = viaje.estado;
+    return this.http.post<ViajeEnt>(`${this.url}/crearViaje`, null, { params });
   }
 
   eliminarViaje(id: number): Observable<string> {
@@ -51,15 +50,14 @@ export class ViajeServ {
   }
 
   actualizarViaje(id: number, viaje: ViajeEnt): Observable<ViajeEnt> {
-    return this.http.post<ViajeEnt>(`${this.url}/actualizarViaje`, null, {
-      params: {
-        id: id.toString(),
-        fecha: viaje.fecha,
-        horaSalida: viaje.horaSalida,
-        precio: viaje.precio.toString(),
-        lugarSalida: viaje.lugarSalida,
-        estado: viaje.estado
-      }
-    });
+    const params: any = {
+      id: id.toString(),
+      fecha: viaje.fecha,
+      horaSalida: viaje.horaSalida,
+      precio: viaje.precio.toString(),
+      lugarSalida: viaje.lugarSalida
+    };
+    if (viaje.estado) params.estado = viaje.estado;
+    return this.http.post<ViajeEnt>(`${this.url}/actualizarViaje`, null, { params });
   }
 }

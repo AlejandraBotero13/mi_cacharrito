@@ -1,201 +1,215 @@
-<div class="container">
-
-  <h1>Lista de Reservas</h1>
-  <hr>
-
-  <div class="busqueda-container">
-    <button class="btn-primary" (click)="abrirModal()">
-      + Nueva Reserva
-    </button>
-
-    <div class="search-group">
-      <input type="text" id="ccBuscar" placeholder="Buscar por cédula">
-      <button (click)="buscarPorCc()">
-        Buscar
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
-        </svg>
-      </button>
+<div class="reservas-container">
+    <div class="page-header">
+        <h1 class="page-title">Lista de Reservas</h1>
+        <div class="page-actions">
+            <button class="btn btn-primary" (click)="abrirModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                    <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+                </svg>
+                Nueva Reserva
+            </button>
+        </div>
     </div>
 
-    <div class="search-group">
-      <input type="text" id="idReserva" placeholder="Buscar por ID">
-      <button (click)="buscarReserva()">
-        Buscar
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
-        </svg>
-      </button>
+    <div class="search-bar">
+        <div class="search-group">
+            <input type="text" id="ccBuscar" placeholder="Buscar por cédula" class="search-input">
+            <button class="search-btn" (click)="buscarPorCc()">
+                Buscar
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                </svg>
+            </button>
+        </div>
+        <div class="search-group">
+            <input type="text" id="idReserva" placeholder="Buscar por ID" class="search-input">
+            <button class="search-btn" (click)="buscarReserva()">
+                Buscar
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                </svg>
+            </button>
+        </div>
     </div>
-  </div>
-  <hr>
 
-  <div class="contenedor-tabla">
-    <table>
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Asiento</th>
-          <th>Fecha</th>
-          <th>Estado</th>
-          <th>Usuario (CC)</th>
-          <th>Viaje ID</th>
-          <th>Total</th>
-          @if(adminLogueado) {
-            <th>Admin</th>
-          }
-          <th>Acciones</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for(r of datosPaginados(); track r.id) {
-          <tr>
-            <td>{{ r.id }}</td>
-            <td>{{ r.numeroAsiento }}</td>
-            <td>{{ r.fechaReserva | date:'dd/MM/yyyy HH:mm' }}</td>
-            <td><span class="badge" [ngClass]="estadoClase(r.estado)">{{ r.estado }}</span></td>
-            <td>{{ r.usuario?.cc }} ({{ r.usuario?.nombre }})</td>
-            <td>{{ r.viaje?.id }}</td>
-            <td>${{ r.totalPagar }}</td>
-            @if(adminLogueado) {
-              <td>
-                @if(r.administrador) {
-                  {{ r.administrador.nombre }} (ID: {{ r.administrador.id }})
-                } @else {
-                  <span class="sin-admin">—</span>
+    <div class="table-wrapper">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Asiento</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Usuario (CC)</th>
+                    <th>Viaje</th>
+                    <th>Total</th>
+                    @if(adminLogueado) {
+                        <th>Admin</th>
+                    }
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(r of datosPaginados(); track r.id) {
+                    <tr>
+                        <td>{{ r.id }}</td>
+                        <td>{{ r.numeroAsiento }}</td>
+                        <td>{{ r.fechaReserva | date:'dd/MM/yyyy HH:mm' }}</td>
+                        <td>
+                            <span class="badge" [class.badge-pagada]="r.estado === 'pagada'" [class.badge-pendiente]="r.estado === 'pendiente'" [class.badge-cancelada]="r.estado === 'cancelada'" [class.badge-finalizada]="r.estado === 'finalizada'">
+                                {{ r.estado }}
+                            </span>
+                        </td>
+                        <td>{{ r.usuario?.cc }} ({{ r.usuario?.nombre }})</td>
+                        <td>
+                            @if(r.viaje) {
+                                <div class="destinos-chain">
+                                    <span class="destino-item">{{ r.viaje.lugarSalida }}</span>
+                                    <span class="destino-arrow">→</span>
+                                    @for(d of r.viaje.itinerarios; track d.ordenVisita) {
+                                        <span class="destino-item">{{ d.destino.nombre }}</span>
+                                        @if(!$last) { <span class="destino-arrow">→</span> }
+                                    }
+                                </div>
+                            }
+                        </td>
+                        <td>${{ r.totalPagar }}</td>
+                        @if(adminLogueado) {
+                            <td>
+                                @if(r.administrador) {
+                                    {{ r.administrador.nombre }} (ID: {{ r.administrador.id }})
+                                } @else {
+                                    <span class="texto-vacio">—</span>
+                                }
+                            </td>
+                        }
+                        <td>
+                            <div class="action-buttons">
+                                @if(adminLogueado) {
+                                    @if(r.estado === 'pendiente') {
+                                        <button class="btn btn-success btn-sm" (click)="confirmarReserva(r.id!)">Confirmar</button>
+                                        <button class="btn btn-danger btn-sm" (click)="cancelarReserva(r.id!)">Cancelar</button>
+                                    }
+                                    <button class="btn btn-danger btn-sm" (click)="eliminarReserva(r.id!)">Eliminar</button>
+                                } @else {
+                                    @if(r.estado === 'pendiente') {
+                                        <button class="btn btn-danger btn-sm" (click)="cancelarReserva(r.id!)">Cancelar</button>
+                                    } @else {
+                                        <span class="texto-vacio">—</span>
+                                    }
+                                }
+                            </div>
+                        </td>
+                    </tr>
                 }
-              </td>
-            }
-            <td>
-              <div class="acciones">
-                @if(adminLogueado) {
-                  @if(r.estado === 'pendiente') {
-                    <button class="btn btn-success" (click)="confirmarReserva(r.id!)">✔ Confirmar</button>
-                    <button class="btn btn-danger" (click)="cancelarReserva(r.id!)">✖ Cancelar</button>
-                  }
-                  <button class="btn btn-danger" (click)="eliminarReserva(r.id!)">🗑 Eliminar</button>
-                } @else {
-                  @if(r.estado === 'pendiente') {
-                    <button class="btn btn-danger" (click)="cancelarReserva(r.id!)">✖ Cancelar</button>
-                  } @else {
-                    <span class="sin-admin">—</span>
-                  }
+                @if(datosPaginados().length === 0) {
+                    <tr>
+                        <td [attr.colspan]="adminLogueado ? 9 : 8" class="texto-vacio">No hay reservas para mostrar</td>
+                    </tr>
                 }
-              </div>
-            </td>
-          </tr>
-        }
-        @if(datosPaginados().length === 0) {
-          <tr>
-            <td colspan="8" style="text-align:center; color:#888; padding:2rem;">
-              No hay reservas para mostrar
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
-
-    <div class="paginado">
-      <button class="btn btn-secondary" (click)="cambiarPagina(paginaActual() - 1)" [disabled]="paginaActual() === 1">
-        ⬅️ Anterior
-      </button>
-      <span>Página {{ paginaActual() }} de {{ totalPaginas() }}</span>
-      <button class="btn btn-secondary" (click)="cambiarPagina(paginaActual() + 1)" [disabled]="paginaActual() === totalPaginas()">
-        Siguiente ➡️
-      </button>
+            </tbody>
+        </table>
     </div>
-  </div>
+
+    <div class="pagination">
+        <button class="pagination-btn" (click)="cambiarPagina(paginaActual() - 1)" [disabled]="paginaActual() === 1">Anterior</button>
+        <span class="pagination-btn active">Página {{ paginaActual() }} de {{ totalPaginas() }}</span>
+        <button class="pagination-btn" (click)="cambiarPagina(paginaActual() + 1)" [disabled]="paginaActual() === totalPaginas()">Siguiente</button>
+    </div>
 </div>
 
 <!-- Modal nueva reserva -->
-<div class="modal" id="modalReserva" tabindex="-1">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Nueva Reserva</h5>
-        <button type="button" class="btn-close" (click)="cerrarModal()">✕</button>
-      </div>
-      <div class="modal-body">
-
-        @if(adminLogueado) {
-          <div class="admin-badge-info">
-            <span>🔐 Reserva por: <strong>{{ adminLogueado.nombre }}</strong> (ID: {{ adminLogueado.id }})</span>
-          </div>
-        }
-
-        <!-- Input 1: CC + botón buscar -->
-        <div class="mb-3">
-          <label class="form-label">CC del Usuario</label>
-          <div class="search-group" style="border-radius:10px;">
-            <input type="text" class="form-control" [(ngModel)]="ccUsuario" name="ccUsuario"
-                   placeholder="Cédula del pasajero"
-                   style="border-radius:10px 0 0 10px; border:none; flex:1;">
-            <button (click)="buscarUsuarioPorCc()" style="border-radius:0 10px 10px 0;">
-              Buscar
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
-              </svg>
+<div class="modal-overlay" [style.display]="modalVisible() ? 'flex' : 'none'" (click)="cerrarModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h5 class="modal-title">Nueva Reserva</h5>
+            <button type="button" class="modal-close" (click)="cerrarModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+                </svg>
             </button>
-          </div>
         </div>
+        <div class="modal-body">
 
-        <!-- Input 2: Usuario encontrado (readonly) -->
-        @if(usuarioEncontrado) {
-          <div class="mb-3">
-            <label class="form-label">Usuario encontrado</label>
-            <input type="text" class="form-control"
-                   [value]="usuarioEncontrado.nombre + ' ' + usuarioEncontrado.apellido + ' — Tel: ' + usuarioEncontrado.telefono"
-                   readonly style="background:#f4faf6; color:#1a6b4a; font-weight:500;">
-          </div>
-        }
-
-        @if(usuarioNoEncontrado) {
-          <div style="margin-top:-0.5rem; margin-bottom:1rem; font-size:0.82rem; color:#c0392b;">
-            ❌ No se encontró usuario con esa cédula
-          </div>
-        }
-
-        <div class="mb-3">
-          <label class="form-label">Filtrar por fecha (opcional)</label>
-          <input type="date" class="form-control" [(ngModel)]="filtroFecha" name="filtroFecha" (change)="cargarViajes()">
-        </div>
-
-        <div class="mb-3">
-          <label class="form-label">Seleccionar Viaje</label>
-          <div class="lista-viajes">
-            @for(v of viajesDisponibles(); track v.idViaje) {
-              <div class="viaje-card" [class.selected]="idViaje === v.idViaje" (click)="seleccionarViaje(v)">
-                <span class="viaje-fecha">📅 {{ v.fecha }} &nbsp; 🕐 {{ v.horaSalida }}</span>
-                <span class="viaje-precio">💲 {{ v.precio }}</span>
-                <span class="viaje-salida">🚏 {{ v.lugarSalida }}</span>
-                <span class="viaje-auto">🚗 {{ v.automovil ? v.automovil : 'Sin vehículo' }} &nbsp; 🪑 {{ v.asientosDisponibles }} disponibles</span>
-                <span class="viaje-destinos">📍 {{ nombresDestinos(v.destinos) }}</span>
-              </div>
+            @if(adminLogueado) {
+                <div class="modal-desc">
+                    Reserva por: <strong>{{ adminLogueado.nombre }}</strong> (ID: {{ adminLogueado.id }})
+                </div>
             }
-            @if(viajesDisponibles().length === 0) {
-              <p class="text-muted">No hay viajes disponibles</p>
-            }
-          </div>
-        </div>
 
-        @if(idViaje) {
-          <div class="mb-3">
-            <label class="form-label">Seleccionar Asiento</label>
-            <div class="asientos-grid">
-              @for(a of asientosDisponibles(); track a) {
-                <button class="asiento-btn" [class.selected]="numAsiento === a" (click)="numAsiento = a">
-                  {{ a }}
-                </button>
-              }
+            <!-- Input 1: CC + botón buscar -->
+            <div class="form-group">
+                <label class="form-label">CC del Usuario</label>
+                <div class="buscar-viaje-row">
+                    <div class="input-wrap">
+                        <input type="text" class="form-input" [(ngModel)]="ccUsuario" name="ccUsuario" placeholder="Cédula del pasajero">
+                    </div>
+                    <button class="btn btn-primary buscar-btn" (click)="buscarUsuarioPorCc()">
+                        Buscar
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
-          </div>
-        }
 
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" type="button" (click)="cerrarModal()">Cerrar</button>
-        <button class="btn btn-primary" type="button" (click)="guardarReserva()">Guardar</button>
-      </div>
+            <!-- Input 2: Usuario encontrado (readonly) -->
+            @if(usuarioEncontrado) {
+                <div class="usuario-resultado">
+                    <h4>Usuario encontrado</h4>
+                    <div class="usuario-info">
+                        <span>{{ usuarioEncontrado.nombre }} {{ usuarioEncontrado.apellido }}</span>
+                        <span>Tel: {{ usuarioEncontrado.telefono }}</span>
+                    </div>
+                </div>
+            }
+
+            @if(usuarioNoEncontrado) {
+                <div class="usuario-not-found">❌ No se encontró usuario con esa cédula</div>
+            }
+
+            <div class="form-group">
+                <label class="form-label">Filtrar por fecha (opcional)</label>
+                <input type="date" class="form-input" [(ngModel)]="filtroFecha" name="filtroFecha" (change)="cargarViajes()">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Seleccionar Viaje</label>
+                <div class="viajes-disponibles">
+                    @for(v of viajesDisponibles(); track v.idViaje) {
+                        <div class="viaje-card" [class.selected]="idViaje === v.idViaje" (click)="seleccionarViaje(v)">
+                            <div class="viaje-header">
+                                <div class="viaje-info">
+                                    <div class="viaje-fecha">📅 {{ v.fecha }} &nbsp; 🕐 {{ v.horaSalida }}</div>
+                                    <div class="viaje-detalles">
+                                        <span class="viaje-detalle">💲 {{ v.precio }}</span>
+                                        <span class="viaje-detalle">🚏 {{ v.lugarSalida }}</span>
+                                        <span class="viaje-detalle">🚗 {{ v.automovil ? v.automovil : 'Sin vehículo' }}</span>
+                                        <span class="viaje-detalle">🪑 {{ v.asientosDisponibles }} disponibles</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="viaje-destinos">📍 {{ nombresDestinos(v.destinos) }}</div>
+                            <div class="viaje-asientos">
+                                @for(a of asientosDisponiblesPorViaje(v.idViaje); track a) {
+                                    <button class="asiento-btn" [class.selected]="idViaje === v.idViaje && numAsiento === a" (click)="seleccionarAsiento(v.idViaje, a)">
+                                        {{ a }}
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    }
+                    @if(viajesDisponibles().length === 0) {
+                        <p class="texto-vacio">No hay viajes disponibles</p>
+                    }
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" (click)="cerrarModal()">Cerrar</button>
+            <button class="btn btn-primary" type="button" (click)="guardarReserva()">Guardar</button>
+        </div>
     </div>
-  </div>
 </div>

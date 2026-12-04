@@ -43,13 +43,21 @@ public class controladoraViaje {
     private itinerario repositorioItinerario;
 
     @PostMapping("/crearViaje")
-    public ResponseEntity<?> crearViaje(@RequestParam("fecha") String fecha,@RequestParam("horaSalida") String horaSalida,@RequestParam("precio") BigDecimal precio,@RequestParam("lugarSalida") String lugarSalida) {
+    public ResponseEntity<?> crearViaje(@RequestParam("fecha") String fecha,@RequestParam("horaSalida") String horaSalida,@RequestParam("precio") BigDecimal precio,@RequestParam("lugarSalida") String lugarSalida,@RequestParam(value = "estado", required = false) String estado) {
         Viaje v = new Viaje();
         v.setFecha(LocalDate.parse(fecha));
         v.setHoraSalida(LocalTime.parse(horaSalida));
         v.setPrecio(precio);
-        v.setEstado(EstadoViaje.activo);
         v.setLugarSalida(lugarSalida);
+        if (estado != null) {
+            try {
+                v.setEstado(EstadoViaje.valueOf(estado.toLowerCase()));
+            } catch (IllegalArgumentException e) {
+                return ResponseEntity.status(400).body("Estado inválido (activo, cancelado, finalizado)");
+            }
+        } else {
+            v.setEstado(EstadoViaje.activo);
+        }
         repositorioViaje.save(v);
         return ResponseEntity.ok(v);
     }

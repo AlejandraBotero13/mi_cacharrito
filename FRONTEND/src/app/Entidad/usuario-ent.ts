@@ -4,4 +4,5 @@ export class UsuarioEnt {
   apellido: string = '';
   fechaNacimiento: string = '';
   telefono: string = '';
+  email: string = '';
 }

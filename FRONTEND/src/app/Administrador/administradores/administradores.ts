@@ -29,13 +29,19 @@ export class Administradores implements OnInit {
     Math.max(1, Math.ceil(this.admins().length / this.itemsPorPagina))
   );
 
-  cancelarReservaId: number = 0;
-  modificarReservaData: any = { idReserva: 0, numAsiento: null, idViaje: null, estado: '' };
-  pagoReservaId: number = 0;
-  viajeIdPasajeros: number = 0;
-  pasajerosResultado: any = null;
-  reservasDelDia: ReservaEnt[] = [];
-  cargandoReserva: boolean = false;
+  cancelarReservaId = signal(0);
+  modificarReservaData = signal({ idReserva: 0, numAsiento: null, idViaje: null, estado: '' });
+  pagoReservaId = signal(0);
+  viajeIdPasajeros = signal(0);
+  pasajerosResultado = signal<any>(null);
+  reservasDelDia = signal<ReservaEnt[]>([]);
+  cargandoReserva = signal(false);
+
+  modalReservasDelDia = signal(false);
+  modalCancelarReserva = signal(false);
+  modalModificarReserva = signal(false);
+  modalRegistrarPago = signal(false);
+  modalPasajerosViaje = signal(false);
 
   constructor(private adminServ: AdministradorServ, private router: Router, private cdr: ChangeDetectorRef) {}
 
@@ -65,13 +71,13 @@ export class Administradores implements OnInit {
     );
   }
 
-  buscarAdmin(): void {
-    const idInput = (document.getElementById('idAdmin') as HTMLInputElement).value;
-    const id = parseInt(idInput);
-    if (isNaN(id)) { alert('Ingrese un ID válido'); return; }
+  buscarAdmin(idInput?: string): void {
+    const valor = idInput ?? (document.getElementById('idAdmin') as HTMLInputElement)?.value ?? '';
+    const id = parseInt(valor);
+    if (isNaN(id)) { this.listarAdmins(); return; }
     this.adminServ.buscarPorId(id).subscribe(
       admin => { this.admins.set([admin]); this.paginaActual.set(1); },
-      () => alert('No se encontró administrador con ese ID')
+      () => { alert('No se encontró administrador con ese ID'); this.listarAdmins(); }
     );
   }
 
@@ -87,26 +93,26 @@ export class Administradores implements OnInit {
   }
 
   abrirModalReservasDelDia(): void {
-    this.reservasDelDia = [];
+    this.reservasDelDia.set([]);
     this.adminServ.listarReservasDelDia().subscribe(
-      data => { this.reservasDelDia = data; this.cdr.detectChanges(); this.abrirModalId('modalReservasDelDia'); },
+      data => { this.reservasDelDia.set(data); this.modalReservasDelDia.set(true); },
       () => alert('Error al obtener reservas del día')
     );
   }
 
-  cerrarModalReservasDelDia(): void { this.cerrarModalId('modalReservasDelDia'); }
+  cerrarModalReservasDelDia(): void { this.modalReservasDelDia.set(false); }
 
   abrirModalCancelarReserva(): void {
-    this.cancelarReservaId = 0;
-    this.abrirModalId('modalCancelarReserva');
+    this.cancelarReservaId.set(0);
+    this.modalCancelarReserva.set(true);
   }
 
-  cerrarModalCancelarReserva(): void { this.cerrarModalId('modalCancelarReserva'); }
+  cerrarModalCancelarReserva(): void { this.modalCancelarReserva.set(false); }
 
   cancelarReserva(): void {
-    if (!this.cancelarReservaId) { alert('Ingrese el ID de la reserva'); return; }
-    if (confirm(`¿Cancelar reserva #${this.cancelarReservaId}?`)) {
-      this.adminServ.cancelarReserva(this.cancelarReservaId).subscribe(
+    if (!this.cancelarReservaId()) { alert('Ingrese el ID de la reserva'); return; }
+    if (confirm(`¿Cancelar reserva #${this.cancelarReservaId()}?`)) {
+      this.adminServ.cancelarReserva(this.cancelarReservaId()).subscribe(
         msg => { alert(msg); this.cerrarModalCancelarReserva(); },
         err => alert('Error: ' + (err.error || 'No se pudo cancelar'))
       );
@@ -114,39 +120,39 @@ export class Administradores implements OnInit {
   }
 
   abrirModalModificarReserva(): void {
-    this.modificarReservaData = { idReserva: null, numAsiento: null, idViaje: null, estado: '' };
-    this.cargandoReserva = false;
-    this.abrirModalId('modalModificarReserva');
+    this.modificarReservaData.set({ idReserva: 0, numAsiento: null, idViaje: null, estado: '' });
+    this.cargandoReserva.set(false);
+    this.modalModificarReserva.set(true);
   }
 
-  cerrarModalModificarReserva(): void { this.cerrarModalId('modalModificarReserva'); }
+  cerrarModalModificarReserva(): void { this.modalModificarReserva.set(false); }
 
   buscarReservaParaModificar(): void {
-    const id = this.modificarReservaData.idReserva;
+    const id = this.modificarReservaData().idReserva;
     if (!id) return;
-    this.cargandoReserva = true;
+    this.cargandoReserva.set(true);
     this.adminServ.buscarReservaPorId(id).subscribe(
       (r: any) => {
-        this.modificarReservaData = {
+        this.modificarReservaData.set({
           idReserva: r.id,
           numAsiento: r.numeroAsiento ?? r.numAsiento,
           idViaje: r.viaje?.id ?? r.idViaje,
           estado: r.estado || ''
-        };
-        this.cargandoReserva = false;
+        });
+        this.cargandoReserva.set(false);
         this.cdr.detectChanges();
       },
       (err) => {
         alert(err.status === 404 ? 'No existe una reserva con ese ID' : 'Error: ' + err.message);
-        this.cargandoReserva = false;
+        this.cargandoReserva.set(false);
         this.cdr.detectChanges();
       }
     );
   }
 
   modificarReserva(): void {
-    if (!this.modificarReservaData.idReserva) { alert('Ingrese el ID de la reserva'); return; }
-    const { idReserva, numAsiento, idViaje, estado } = this.modificarReservaData;
+    if (!this.modificarReservaData().idReserva) { alert('Ingrese el ID de la reserva'); return; }
+    const { idReserva, numAsiento, idViaje, estado } = this.modificarReservaData();
     this.adminServ.modificarReserva(idReserva, numAsiento, idViaje, estado).subscribe(
       () => { alert('Reserva modificada correctamente'); this.cerrarModalModificarReserva(); },
       err => alert('Error: ' + (err.error || 'No se pudo modificar'))
@@ -154,32 +160,32 @@ export class Administradores implements OnInit {
   }
 
   abrirModalRegistrarPago(): void {
-    this.pagoReservaId = 0;
-    this.abrirModalId('modalRegistrarPago');
+    this.pagoReservaId.set(0);
+    this.modalRegistrarPago.set(true);
   }
 
-  cerrarModalRegistrarPago(): void { this.cerrarModalId('modalRegistrarPago'); }
+  cerrarModalRegistrarPago(): void { this.modalRegistrarPago.set(false); }
 
   registrarPago(): void {
-    if (!this.pagoReservaId) { alert('Ingrese el ID de la reserva'); return; }
-    this.adminServ.registrarPago(this.pagoReservaId).subscribe(
+    if (!this.pagoReservaId()) { alert('Ingrese el ID de la reserva'); return; }
+    this.adminServ.registrarPago(this.pagoReservaId()).subscribe(
       msg => { alert(msg); this.cerrarModalRegistrarPago(); },
       err => alert('Error: ' + (err.error || 'No se pudo registrar el pago'))
     );
   }
 
   abrirModalPasajerosViaje(): void {
-    this.viajeIdPasajeros = 0;
-    this.pasajerosResultado = null;
-    this.abrirModalId('modalPasajerosViaje');
+    this.viajeIdPasajeros.set(0);
+    this.pasajerosResultado.set(null);
+    this.modalPasajerosViaje.set(true);
   }
 
-  cerrarModalPasajerosViaje(): void { this.cerrarModalId('modalPasajerosViaje'); }
+  cerrarModalPasajerosViaje(): void { this.modalPasajerosViaje.set(false); }
 
   verPasajerosViaje(): void {
-    if (!this.viajeIdPasajeros) { alert('Ingrese el ID del viaje'); return; }
-    this.adminServ.pasajerosViaje(this.viajeIdPasajeros).subscribe(
-      data => { this.pasajerosResultado = data; this.cdr.detectChanges(); },
+    if (!this.viajeIdPasajeros()) { alert('Ingrese el ID del viaje'); return; }
+    this.adminServ.pasajerosViaje(this.viajeIdPasajeros()).subscribe(
+      data => { this.pasajerosResultado.set(data); this.cdr.detectChanges(); },
       err => alert('Error: ' + (err.error || 'No se encontró el viaje'))
     );
   }

@@ -1,0 +1,482 @@
+@if(cargando() && !viaje()){
+  <div class="loading-full">
+    <div class="spinner-lg"></div>
+    <p>Cargando viaje...</p>
+  </div>
+} @else if(viaje()){
+  <div class="reserva-page">
+    <!-- Header del viaje -->
+    <header class="reserva-header">
+      <div class="reserva-header-content">
+        <a routerLink="/" class="btn-volver">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+          </svg>
+          Volver
+        </a>
+        <div class="viaje-badge">
+          <span class="badge badge-success">Disponible</span>
+          <span class="viaje-numero">Viaje #{{ viaje()?.id }}</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="reserva-main">
+      <div class="reserva-grid">
+        <!-- Info del viaje -->
+        <section class="viaje-info-panel">
+          <div class="info-card">
+            <h2 class="info-title">Detalles del viaje</h2>
+
+            <div class="ruta-principal">
+              <div class="ruta-punto origen">
+                <div class="punto-marcador salida"></div>
+                <div class="punto-info">
+                  <span class="punto-label">Salida</span>
+                  <span class="punto-valor">{{ viaje()?.lugarSalida }}</span>
+                </div>
+              </div>
+
+              <div class="ruta-linea">
+                <div class="linea-vertical"></div>
+                <div class="bus-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="ruta-punto destino">
+                <div class="punto-marcador llegada"></div>
+                <div class="punto-info">
+                  <span class="punto-label">Destinos</span>
+                  <span class="punto-valor">{{ obtenerDestinosTexto(viaje()?.itinerarios || []) }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-detalles">
+              <div class="detalle-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/>
+                </svg>
+                <div>
+                  <span class="detalle-label">Fecha</span>
+                  <span class="detalle-valor">{{ formatearFecha(viaje()?.fecha || '') }}</span>
+                </div>
+              </div>
+
+              <div class="detalle-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M8.5 9.5a.5.5 0 0 0-1 0v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 0-1h-2.5v-3z"/>
+                  <path d="M4 1.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-1z"/>
+                  <path d="M4 3a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v1H4V3z"/>
+                  <path d="M3 4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H3z"/>
+                </svg>
+                <div>
+                  <span class="detalle-label">Hora salida</span>
+                  <span class="detalle-valor">{{ viaje()?.horaSalida }}</span>
+                </div>
+              </div>
+
+              <div class="detalle-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M8 4a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-.5.5H4a.5.5 0 0 1 0-1h3.5V4z"/>
+                  <path d="M3.5 1a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM8 14a.5.5 0 0 1-.5.5h-5a.5.5 0 0 1 0-1h5a.5.5 0 0 1 .5.5zM14 8a.5.5 0 0 1-.5.5h-5a.5.5 0 0 1 0-1h5a.5.5 0 0 1 .5.5z"/>
+                </svg>
+                <div>
+                  <span class="detalle-label">Vehículo</span>
+                  <span class="detalle-valor">{{ viaje()?.automovil?.placa || 'Por asignar' }} ({{ viaje()?.automovil?.capacidad || '?' }} asientos)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="precio-total">
+              <span class="precio-label">Precio por asiento</span>
+              <span class="precio-valor">{{ viaje()?.precio | currency:'COP':'symbol':'1.0-0' }}</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel de reserva -->
+        <section class="reserva-panel">
+          @if(exito() && reservaCreada()){
+            <div class="reserva-exito">
+              <div class="exito-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+                </svg>
+              </div>
+              <h3>¡Reserva confirmada!</h3>
+              <p>Tu asiento ha sido reservado correctamente</p>
+
+              <div class="reserva-detalle">
+                <div class="detalle-row">
+                  <span>Código de reserva</span>
+                  <strong>#{{ reservaCreada()?.id }}</strong>
+                </div>
+                <div class="detalle-row">
+                  <span>Asiento</span>
+                  <strong>{{ reservaCreada()?.numeroAsiento }}</strong>
+                </div>
+                <div class="detalle-row">
+                  <span>Viaje</span>
+                  <strong>#{{ reservaCreada()?.viaje?.id }}</strong>
+                </div>
+                <div class="detalle-row">
+                  <span>Fecha</span>
+                  <strong>{{ formatearFecha(reservaCreada()?.viaje?.fecha || viaje()?.fecha || '') }}</strong>
+                </div>
+                <div class="detalle-row">
+                  <span>Pasajero</span>
+                  <strong>{{ reservaCreada()?.usuario?.nombre }} {{ reservaCreada()?.usuario?.apellido }}</strong>
+                </div>
+                <div class="detalle-row">
+                  <span>Total pagado</span>
+                  <strong>{{ reservaCreada()?.totalPagar | currency:'COP':'symbol':'1.0-0' }}</strong>
+                </div>
+              </div>
+
+              <div class="exito-acciones">
+                <button class="btn btn-primary btn-lg btn-block" (click)="volverInicio()">
+                  Buscar otro viaje
+                </button>
+              </div>
+            </div>
+          } @else {
+            <div class="reserva-formulario">
+              <div class="form-card">
+                <h2 class="form-title">Reservar asiento</h2>
+
+                @if(error()){
+                  <div class="alert alert-danger">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                      <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+                    </svg>
+                    <span>{{ error() }}</span>
+                  </div>
+                }
+
+                <!-- Paso 1: Seleccionar asiento -->
+                <div class="paso">
+                  <h3 class="paso-titulo">
+                    <span class="paso-numero">1</span>
+                    Elige tu asiento
+                  </h3>
+
+                  <div class="asientos-leyenda">
+                    <span class="leyenda-item"><span class="leyenda-color disponible"></span> Disponible</span>
+                    <span class="leyenda-item"><span class="leyenda-color ocupado"></span> Ocupado</span>
+                    <span class="leyenda-item"><span class="leyenda-color seleccionado"></span> Seleccionado</span>
+                  </div>
+
+                  <!-- Visualización del bus -->
+                  <div class="bus-visualizacion" role="img" aria-label="Mapa de asientos del bus">
+                    <!-- Parte frontal del bus -->
+                    <div class="bus-frontal">
+                      <div class="bus-parabrisas"></div>
+                      <div class="bus-puerta-delantera">
+                        <span class="puerta-label">PUERTA</span>
+                      </div>
+                    </div>
+
+                    <!-- Cabina del conductor -->
+                    <div class="bus-cabina">
+                      <div class="asiento-conductor"
+                           [title]="nombreConductor() ? 'Conductor: ' + nombreConductor() : 'Conductor'"
+                           (mouseenter)="nombreConductor.set(viaje()?.automovil?.conductor || 'Conductor asignado')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                          <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 7a5 5 0 0 1-5-5h10a5 5 0 0 1-5 5z"/>
+                        </svg>
+                        @if(nombreConductor()){
+                          <span class="conductor-nombre">{{ nombreConductor() }}</span>
+                        }
+                      </div>
+                      <div class="asiento-vacio"></div>
+                    </div>
+
+                    <!-- Asientos del bus (2 columnas a la izquierda, pasillo, 2 columnas a la derecha) -->
+                    <div class="bus-asientos">
+                      @for(fila of filasAsientos(); track fila.numero){
+                        <div class="bus-fila">
+                          <!-- Columna A (ventana izquierda) -->
+                          @if(esAsientoValido(fila.asientos.A)){
+                          <button
+                            type="button"
+                            class="bus-asiento"
+                            [class.disponible]="asientosDisponibles().includes(fila.asientos.A)"
+                            [class.ocupado]="asientosOcupados().includes(fila.asientos.A)"
+                            [class.seleccionado]="asientoSeleccionado() === fila.asientos.A"
+                            [disabled]="asientosOcupados().includes(fila.asientos.A)"
+                            (click)="seleccionarAsiento(fila.asientos.A)"
+                            [attr.aria-label]="'Asiento ' + fila.asientos.A + (asientosDisponibles().includes(fila.asientos.A) ? ' disponible ventana' : ' ocupado')"
+                            title="Asiento {{ fila.asientos.A }} - Ventana"
+                          >
+                            <span class="asiento-numero">{{ fila.asientos.A }}</span>
+                            @if(asientosOcupados().includes(fila.asientos.A)){
+                              <svg class="asiento-ocupado-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 7a5 5 0 0 1-5-5h10a5 5 0 0 1-5 5z"/>
+                              </svg>
+                            }
+                          </button>
+                          } @else {
+                          <div class="asiento-vacio"></div>
+                          }
+
+                          <!-- Columna B (pasillo izquierda) -->
+                          @if(esAsientoValido(fila.asientos.B)){
+                          <button
+                            type="button"
+                            class="bus-asiento"
+                            [class.disponible]="asientosDisponibles().includes(fila.asientos.B)"
+                            [class.ocupado]="asientosOcupados().includes(fila.asientos.B)"
+                            [class.seleccionado]="asientoSeleccionado() === fila.asientos.B"
+                            [disabled]="asientosOcupados().includes(fila.asientos.B)"
+                            (click)="seleccionarAsiento(fila.asientos.B)"
+                            [attr.aria-label]="'Asiento ' + fila.asientos.B + (asientosDisponibles().includes(fila.asientos.B) ? ' disponible pasillo' : ' ocupado')"
+                            title="Asiento {{ fila.asientos.B }} - Pasillo"
+                          >
+                            <span class="asiento-numero">{{ fila.asientos.B }}</span>
+                            @if(asientosOcupados().includes(fila.asientos.B)){
+                              <svg class="asiento-ocupado-icon" xmlns="http://www.w3.org/2000.svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 7a5 5 0 0 1-5-5h10a5 5 0 0 1-5 5z"/>
+                              </svg>
+                            }
+                          </button>
+                          } @else {
+                          <div class="asiento-vacio"></div>
+                          }
+
+                          <!-- Pasillo central -->
+                          <div class="bus-pasillo">
+                            @if(fila.numero === 1){
+                              <span class="pasillo-label">PASILLO</span>
+                            }
+                          </div>
+
+                          <!-- Columna C (pasillo derecha) -->
+                          @if(esAsientoValido(fila.asientos.C)){
+                          <button
+                            type="button"
+                            class="bus-asiento"
+                            [class.disponible]="asientosDisponibles().includes(fila.asientos.C)"
+                            [class.ocupado]="asientosOcupados().includes(fila.asientos.C)"
+                            [class.seleccionado]="asientoSeleccionado() === fila.asientos.C"
+                            [disabled]="asientosOcupados().includes(fila.asientos.C)"
+                            (click)="seleccionarAsiento(fila.asientos.C)"
+                            [attr.aria-label]="'Asiento ' + fila.asientos.C + (asientosDisponibles().includes(fila.asientos.C) ? ' disponible pasillo' : ' ocupado')"
+                            title="Asiento {{ fila.asientos.C }} - Pasillo"
+                          >
+                            <span class="asiento-numero">{{ fila.asientos.C }}</span>
+                            @if(asientosOcupados().includes(fila.asientos.C)){
+                              <svg class="asiento-ocupado-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 7a5 5 0 0 1-5-5h10a5 5 0 0 1-5 5z"/>
+                              </svg>
+                            }
+                          </button>
+                          } @else {
+                          <div class="asiento-vacio"></div>
+                          }
+
+                          <!-- Columna D (ventana derecha) -->
+                          @if(esAsientoValido(fila.asientos.D)){
+                          <button
+                            type="button"
+                            class="bus-asiento"
+                            [class.disponible]="asientosDisponibles().includes(fila.asientos.D)"
+                            [class.ocupado]="asientosOcupados().includes(fila.asientos.D)"
+                            [class.seleccionado]="asientoSeleccionado() === fila.asientos.D"
+                            [disabled]="asientosOcupados().includes(fila.asientos.D)"
+                            (click)="seleccionarAsiento(fila.asientos.D)"
+                            [attr.aria-label]="'Asiento ' + fila.asientos.D + (asientosDisponibles().includes(fila.asientos.D) ? ' disponible ventana' : ' ocupado')"
+                            title="Asiento {{ fila.asientos.D }} - Ventana"
+                          >
+                            <span class="asiento-numero">{{ fila.asientos.D }}</span>
+                            @if(asientosOcupados().includes(fila.asientos.D)){
+                              <svg class="asiento-ocupado-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 7a5 5 0 0 1-5-5h10a5 5 0 0 1-5 5z"/>
+                              </svg>
+                            }
+                          </button>
+                          } @else {
+                          <div class="asiento-vacio"></div>
+                          }
+                        </div>
+                      }
+                    </div>
+
+                    <!-- Parte trasera del bus -->
+                    <div class="bus-trasera">
+                      <div class="bus-puerta-trasera">
+                        <span class="puerta-label">PUERTA</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  @if(asientoSeleccionado()){
+                    <div class="asiento-seleccionado-info">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+                      </svg>
+                      Asiento <strong>{{ asientoSeleccionado() }}</strong> seleccionado
+                      @if(obtenerUbicacionAsiento(asientoSeleccionado()!)){
+                        <span class="ubicacion-asiento">({{ obtenerUbicacionAsiento(asientoSeleccionado()!) }})</span>
+                      }
+                    </div>
+                  }
+                </div>
+
+                <!-- Paso 2: Datos del pasajero -->
+                <div class="paso">
+                  <h3 class="paso-titulo">
+                    <span class="paso-numero">2</span>
+                    Tus datos
+                  </h3>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="cc" class="form-label">
+                        Cédula <span class="required">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="cc"
+                        class="form-input"
+                        [(ngModel)]="pasajero.cc"
+                        name="cc"
+                        placeholder="123456789"
+                        required
+                        pattern="[0-9]+"
+                      >
+                    </div>
+                    <div class="form-group">
+                      <label for="telefono" class="form-label">
+                        Teléfono <span class="required">*</span>
+                      </label>
+                      <input
+                        type="tel"
+                        id="telefono"
+                        class="form-input"
+                        [(ngModel)]="pasajero.telefono"
+                        name="telefono"
+                        placeholder="3001234567"
+                        required
+                        pattern="[0-9]{7,15}"
+                      >
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="nombre" class="form-label">
+                        Nombre <span class="required">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="nombre"
+                        class="form-input"
+                        [(ngModel)]="pasajero.nombre"
+                        name="nombre"
+                        placeholder="Juan"
+                        required
+                      >
+                    </div>
+                    <div class="form-group">
+                      <label for="apellido" class="form-label">
+                        Apellido <span class="required">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="apellido"
+                        class="form-input"
+                        [(ngModel)]="pasajero.apellido"
+                        name="apellido"
+                        placeholder="Pérez"
+                        required
+                      >
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="fechaNacimiento" class="form-label">
+                        Fecha de nacimiento <span class="required">*</span>
+                      </label>
+                      <input
+                        type="date"
+                        id="fechaNacimiento"
+                        class="form-input"
+                        [(ngModel)]="pasajero.fechaNacimiento"
+                        name="fechaNacimiento"
+                        required
+                      >
+                    </div>
+                    <div class="form-group">
+                      <label for="email" class="form-label">
+                        Email (opcional)
+                      </label>
+                      <input
+                        type="email"
+                        id="email"
+                        class="form-input"
+                        [(ngModel)]="pasajero.email"
+                        name="email"
+                        placeholder="juan@ejemplo.com"
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Paso 3: Confirmar -->
+                <div class="paso paso-final">
+                  <h3 class="paso-titulo">
+                    <span class="paso-numero">3</span>
+                    Confirmar reserva
+                  </h3>
+
+                  <div class="resumen-reserva">
+                    <div class="resumen-item">
+                      <span>Viaje #{{ viaje()?.id }}</span>
+                      <span>{{ viaje()?.lugarSalida }} → {{ obtenerDestinosTexto(viaje()?.itinerarios || []) }}</span>
+                    </div>
+                    <div class="resumen-item">
+                      <span>Fecha</span>
+                      <span>{{ formatearFecha(viaje()?.fecha || '') }} - {{ viaje()?.horaSalida || '' }}</span>
+                    </div>
+                    <div class="resumen-item">
+                      <span>Asiento</span>
+                      <span>{{ asientoSeleccionado() || 'Pendiente' }}</span>
+                    </div>
+                    <div class="resumen-item">
+                      <span>Pasajero</span>
+                      <span>{{ pasajero.nombre }} {{ pasajero.apellido }} (CC: {{ pasajero.cc }})</span>
+                    </div>
+                    <div class="resumen-item total">
+                      <span>Total</span>
+                      <span>{{ viaje()?.precio | currency:'COP':'symbol':'1.0-0' }}</span>
+                    </div>
+                  </div>
+
+                  <button
+                    class="btn btn-primary btn-lg btn-block btn-confirmar"
+                    (click)="crearReserva()"
+                    [disabled]="cargando() || !asientoSeleccionado() || !pasajero.cc.trim() || !pasajero.nombre.trim() || !pasajero.apellido.trim() || !pasajero.telefono.trim()"
+                  >
+                    @if(cargando()){
+                      <span class="spinner"></span> Procesando...
+                    } @else {
+                      Confirmar y pagar <strong>{{ viaje()?.precio | currency:'COP':'symbol':'1.0-0' }}</strong>
+                    }
+                  </button>
+
+                  <p class="terminos">Al confirmar, aceptas los <a href="#">términos y condiciones</a> del servicio</p>
+                </div>
+              </div>
+            </div>
+          }
+        </section>
+      </div>
+    </main>
+  </div>
+}

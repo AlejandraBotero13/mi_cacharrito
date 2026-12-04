@@ -21,6 +21,7 @@ export class Viajes implements OnInit {
   esEdicion = signal(false);
   paginaActual = signal(1);
   itemsPorPagina = 6;
+  modalVisible = signal(false);
 
   datosPaginados = computed(() => {
     const inicio = (this.paginaActual() - 1) * this.itemsPorPagina;
@@ -51,21 +52,18 @@ export class Viajes implements OnInit {
     this.viaje = { ...v };
     this.idAutoSeleccionado = v.automovil?.id ?? null;
     this.esEdicion.set(true);
-    const modal = document.getElementById('registro');
-    if (modal) modal.style.display = 'flex';
+    this.modalVisible.set(true);
   }
 
   abrirModal(): void {
     this.viaje = new ViajeEnt();
     this.idAutoSeleccionado = null;
     this.esEdicion.set(false);
-    const modal = document.getElementById('registro');
-    if (modal) modal.style.display = 'flex';
+    this.modalVisible.set(true);
   }
 
   cerrarModal(): void {
-    const modal = document.getElementById('registro');
-    if (modal) modal.style.display = 'none';
+    this.modalVisible.set(false);
     this.viaje = new ViajeEnt();
     this.idAutoSeleccionado = null;
     this.esEdicion.set(false);
@@ -80,8 +78,7 @@ export class Viajes implements OnInit {
 
     this.viaje.lugarSalida = this.viaje.lugarSalida.trim();
 
-    const viajeAEnviar = { ...this.viaje };
-    delete viajeAEnviar.automovil;
+    const { automovil, ...viajeAEnviar } = this.viaje;
 
     this.ServicioViaje.actualizarViaje(this.viaje.id, viajeAEnviar).subscribe(
       dato => {
@@ -109,8 +106,7 @@ export class Viajes implements OnInit {
 
     this.viaje.lugarSalida = this.viaje.lugarSalida.trim();
 
-    const viajeAEnviar = { ...this.viaje };
-    delete viajeAEnviar.automovil;
+    const { automovil, ...viajeAEnviar } = this.viaje;
 
     this.ServicioViaje.guardarViaje(viajeAEnviar).subscribe(
       viajeCreado => {
@@ -141,16 +137,16 @@ export class Viajes implements OnInit {
     }
   }
 
-  buscarViaje(): void {
-    const idInput = (document.getElementById('id') as HTMLInputElement).value;
+  buscarViaje(idInput?: string): void {
+    const valor = idInput ?? (document.getElementById('id') as HTMLInputElement)?.value ?? '';
 
-    if (!idInput) {
+    if (!valor) {
       this.listarViajes();
       this.paginaActual.set(1);
       return;
     }
 
-    const id = Number(idInput);
+    const id = Number(valor);
     this.ServicioViaje.buscarPorId(id).subscribe(
       viaje => {
         if (viaje && viaje.id) {
@@ -175,5 +171,14 @@ export class Viajes implements OnInit {
     this.ServicioViaje.listarAutomoviles().subscribe(dato => {
       this.viajesResumen.set(dato.map((a: any) => ({ id: a.id, placa: a.placa })));
     });
+  }
+
+  formatearPrecio(precio: number): string {
+    return new Intl.NumberFormat('es-CO', {
+      style: 'currency',
+      currency: 'COP',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    }).format(precio);
   }
 }

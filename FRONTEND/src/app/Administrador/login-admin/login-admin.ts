@@ -22,7 +22,7 @@ export class LoginAdmin {
     this.adminServ.login(this.usuario, this.clave).subscribe({
       next: (admin) => {
         localStorage.setItem('adminLogueado', JSON.stringify(admin));
-        window.location.href = '/administradores';
+        this.router.navigate(['/administradores']);
       },
       error: () => this.error = 'Usuario o contraseña incorrectos'
     });

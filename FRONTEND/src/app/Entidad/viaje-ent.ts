@@ -1,11 +1,15 @@
+import { AutomovilEnt } from './automovil-ent';
+import { ItinerarioEnt } from './itinerario-ent';
+
 export class ViajeEnt {
   id: number = 0;
   fecha: string = '';
   horaSalida: string = '';
   precio: number = 0;
-  estado: string = '';
+  estado: string = 'activo';
   lugarSalida: string = '';
-  automovil: any = null;
+  automovil?: AutomovilEnt | null;
+  itinerarios: ItinerarioEnt[] = [];
 }
 
 export interface ViajeResumen {

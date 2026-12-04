@@ -94,26 +94,24 @@ export class Destinos implements OnInit {
     }
   }
 
-  
-busquedaId: string = '';
+  busquedaId: string = '';
 
-
-buscarPorId(): void {
-  const id = Number(this.busquedaId);
-  if (!this.busquedaId || isNaN(id)) {
-    this.cargarDestinos();
-    return;
-  }
-  this.destinoService.listarDestinos().subscribe(
-    (data) => {
-      const resultado = data.filter(d => d.id === id);
-      this.destinos.set(resultado);
-      this.paginaActual.set(1);
-    },
-    () => {
-
+  buscarPorId(): void {
+    const id = Number(this.busquedaId);
+    if (!this.busquedaId || isNaN(id)) {
+      this.cargarDestinos();
+      return;
     }
-  );
-}
+    this.destinoService.buscarPorId(id).subscribe(
+      (data) => {
+        this.destinos.set(data ? [data] : []);
+        this.paginaActual.set(1);
+      },
+      () => {
+        this.destinos.set([]);
+        this.paginaActual.set(1);
+      }
+    );
+  }
 }
 

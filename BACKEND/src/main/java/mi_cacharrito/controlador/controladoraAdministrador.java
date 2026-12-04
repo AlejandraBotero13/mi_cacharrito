@@ -164,8 +164,8 @@ public class controladoraAdministrador {
     }
 
     @PostMapping("/crearViaje")
-    public ResponseEntity<?> crearViaje(@RequestParam String fecha, @RequestParam String horaSalida, @RequestParam BigDecimal precio, @RequestParam String lugarSalida) {
-        return controladoraViaje.crearViaje(fecha, horaSalida, precio, lugarSalida);
+    public ResponseEntity<?> crearViaje(@RequestParam String fecha, @RequestParam String horaSalida, @RequestParam BigDecimal precio, @RequestParam String lugarSalida, @RequestParam(required = false) String estado) {
+        return controladoraViaje.crearViaje(fecha, horaSalida, precio, lugarSalida, estado);
     }
 
     @GetMapping("/listarViajes")

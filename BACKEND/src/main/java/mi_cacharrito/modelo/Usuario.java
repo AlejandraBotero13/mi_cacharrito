@@ -27,7 +27,9 @@ public class Usuario {
     @Column(name = "telefono", length = 15, nullable = false)
     private String telefono;
 
-    
+    @Column(name = "email", length = 100)
+    private String email;
+
     public Usuario(String cc, String nombre, String apellido, LocalDate fechaNacimiento, String telefono) {
         this.cc = cc;
         this.nombre = nombre;
@@ -40,43 +42,51 @@ public class Usuario {
 
     }
 
-    public String getCc() { 
-        return cc; 
+    public String getCc() {
+        return cc;
     }
 
     public void setCc(String cc) {
-         this.cc = cc; 
+         this.cc = cc;
     }
 
     public String getNombre() {
-         return nombre; 
+         return nombre;
     }
 
     public void setNombre(String nombre) {
-         this.nombre = nombre; 
+         this.nombre = nombre;
     }
 
-    public String getApellido() { 
-        return apellido; 
+    public String getApellido() {
+        return apellido;
     }
 
-    public void setApellido(String apellido) { 
-        this.apellido = apellido; 
+    public void setApellido(String apellido) {
+        this.apellido = apellido;
     }
 
-    public LocalDate getFechaNacimiento() { 
-        return fechaNacimiento; 
+    public LocalDate getFechaNacimiento() {
+        return fechaNacimiento;
     }
 
     public void setFechaNacimiento(LocalDate fechaNacimiento) {
-         this.fechaNacimiento = fechaNacimiento; 
+         this.fechaNacimiento = fechaNacimiento;
     }
 
     public String getTelefono() {
-         return telefono; 
+         return telefono;
     }
 
     public void setTelefono(String telefono) {
-         this.telefono = telefono; 
+         this.telefono = telefono;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 }

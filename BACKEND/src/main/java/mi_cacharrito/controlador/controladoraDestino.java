@@ -3,6 +3,7 @@ package mi_cacharrito.controlador;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -71,5 +72,12 @@ public class controladoraDestino {
             return "No existe un destino con el id: " + id;
         Destino d = repositorioDestino.findById(id).get();
         return d.getNombre() + ": " + d.getDescripcion();
+    }
+
+    @GetMapping("/buscarId")
+    public ResponseEntity<?> buscarPorId(@RequestParam("id") int id) {
+        return repositorioDestino.findById(id)
+            .<ResponseEntity<?>>map(d -> ResponseEntity.ok().body(d))
+            .orElseGet(() -> ResponseEntity.status(404).body("No existe destino con id: " + id));
     }
 }

@@ -30,6 +30,21 @@ export class ReservaServ {
     });
   }
 
+  crearPasajero(
+    numAsiento: number,
+    idViaje: number,
+    cc: string,
+    nombre: string,
+    apellido: string,
+    telefono: string,
+    email: string,
+    fechaNacimiento?: string
+  ): Observable<ReservaEnt> {
+    const params: any = { numAsiento, idViaje, cc, nombre, apellido, telefono, email };
+    if (fechaNacimiento) params.fechaNacimiento = fechaNacimiento;
+    return this.http.post<ReservaEnt>(`${this.url}/crearReservaPasajero`, null, { params });
+  }
+
   cancelar(id: number): Observable<string> {
     return this.http.post(`${this.url}/cancelarReserva`, null, { params: { id }, responseType: 'text' });
   }

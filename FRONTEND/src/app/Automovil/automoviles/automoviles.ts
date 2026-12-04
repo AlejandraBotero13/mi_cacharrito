@@ -139,6 +139,8 @@ export class Automoviles implements OnInit {
           if (data) {
             this.automoviles.set(data);
             this.paginaActual.set(1);
+            this.estadosPorAuto.clear();
+            this.conteoViajes.clear();
             data.forEach(a => {
               this.automovilService.viajesPorAuto(a.id).subscribe((viajes) => {
                 if (viajes) this.conteoViajes.set(a.id, viajes.length);

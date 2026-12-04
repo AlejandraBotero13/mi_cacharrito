@@ -19,6 +19,7 @@ export class Usuarios implements OnInit {
 
   paginaActual = signal(1);
   itemsPorPagina = 6;
+  modalVisible = signal(false);
 
   datosPaginados = computed(() => {
     const inicio = (this.paginaActual() - 1) * this.itemsPorPagina;
@@ -50,13 +51,11 @@ export class Usuarios implements OnInit {
 
   abrirModal(): void {
     this.usuario = new UsuarioEnt();
-    const modal = document.getElementById('registro');
-    if (modal) modal.style.display = 'flex';
+    this.modalVisible.set(true);
   }
 
   cerrarModal(): void {
-    const modal = document.getElementById('registro');
-    if (modal) modal.style.display = 'none';
+    this.modalVisible.set(false);
   }
 
   guardarUsuario(): void {

@@ -1,10 +1,14 @@
+import { UsuarioEnt } from './usuario-ent';
+import { ViajeEnt } from './viaje-ent';
+import { AdministradorEnt } from './administrador-ent';
+
 export class ReservaEnt {
   id?: number;
   numeroAsiento: number = 0;
   fechaReserva?: string;
   estado?: string;
   totalPagar?: number;
-  usuario?: { cc: string; nombre: string };
-  viaje?: { id: number; precio?: number };
-  administrador?: { id: number; nombre: string };
+  usuario?: UsuarioEnt;
+  viaje?: ViajeEnt;
+  administrador?: AdministradorEnt;
 }

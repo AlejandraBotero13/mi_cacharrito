@@ -7,10 +7,19 @@ import { Destinos } from './Destino/destinos/destinos';
 import { Automoviles } from './Automovil/automoviles/automoviles';
 import { Administradores } from './Administrador/administradores/administradores';
 import { LoginAdmin } from './Administrador/login-admin/login-admin';
+import { Home } from './Publico/home/home';
+import { RegistroViajero } from './Publico/registro-viajero/registro-viajero';
+import { ReservaPublica } from './Publico/reserva-publica/reserva-publica';
 
 
-export const routes: Routes = [ 
-    {path: '', redirectTo: 'reservas', pathMatch: 'full'},
+export const routes: Routes = [
+    // Rutas públicas (viajeros)
+    {path: '', component: Home},
+    {path: 'registro', component: RegistroViajero},
+    {path: 'reservar/:id', component: ReservaPublica},
+    {path: 'mis-reservas', component: Reservas}, // Reutiliza componente pero con filtro de usuario
+
+    // Rutas admin
     {path: 'usuarios', component: Usuarios},
     {path: 'viajes', component: Viajes},
     {path: 'reservas', component: Reservas},

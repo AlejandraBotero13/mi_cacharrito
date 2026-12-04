@@ -1,0 +1,484 @@
+/* ========================================
+   HOME - TERMINAL NOCTURNA
+   Usa variables del design system global (styles.css)
+   ======================================== */
+
+.hero {
+  background: var(--bg-night);
+  padding: calc(var(--space-12) + 72px) var(--space-6) var(--space-12);
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: var(--space-4);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-8);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.search-card {
+  background: var(--bg-card);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-xl), var(--shadow-glow);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: var(--space-4);
+  align-items: end;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.form-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted-label);
+}
+
+.form-input {
+  background: var(--bg-input);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--text-on-input);
+  transition: all var(--transition-fast);
+}
+
+.form-input::placeholder {
+  color: var(--text-input-placeholder);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px rgba(0, 242, 251, 0.2);
+}
+
+.search-btn-group {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  height: 44px;
+}
+
+.viajes-section {
+  padding: var(--space-10) var(--space-4);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-8);
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.result-count {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-12);
+  color: var(--text-muted);
+}
+
+.spinner-lg {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--divider);
+  border-top-color: var(--primary-cyan);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: var(--space-4);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-12);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-icon {
+  color: var(--divider);
+  margin-bottom: var(--space-4);
+}
+
+.empty-state h3 {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.empty-state p {
+  margin-bottom: var(--space-6);
+}
+
+.viajes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--space-6);
+}
+
+.viaje-card {
+  background: var(--bg-card);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  transition: var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+}
+
+.viaje-card:hover {
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  border-color: var(--primary-cyan);
+  transform: translateY(-2px);
+}
+
+.viaje-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-success {
+  background: var(--success-bg);
+  color: var(--success-green);
+}
+
+.viaje-id {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Ruta completa con paradas */
+.viaje-ruta {
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--divider);
+}
+
+.ruta-completa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ruta-punto {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  position: relative;
+}
+
+.ruta-punto.origen .icon-salida {
+  color: var(--primary-cyan);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ruta-punto.destino .icon-llegada {
+  color: var(--danger-red);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ruta-punto.parada .punto-marcador {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary-cyan);
+  color: var(--text-on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid var(--bg-card);
+  box-shadow: 0 0 0 2px var(--primary-cyan);
+  margin-top: 2px;
+}
+
+.orden-numero {
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+.punto-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.punto-tipo {
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.ruta-punto.origen .punto-tipo { color: var(--primary-cyan); }
+.ruta-punto.destino .punto-tipo { color: var(--danger-red); }
+.ruta-punto.parada .punto-tipo { color: var(--primary-cyan); }
+
+.punto-nombre {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.punto-hora {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  width: fit-content;
+}
+
+/* Línea vertical entre paradas */
+.ruta-linea {
+  position: absolute;
+  left: 11px;
+  top: 28px;
+  bottom: -8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--primary-cyan), var(--divider));
+  z-index: -1;
+}
+
+.ruta-punto:last-child .ruta-linea {
+  display: none;
+}
+
+.ruta-paradas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-left: 2px;
+}
+
+.viaje-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--divider);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  flex: 1;
+  min-width: 140px;
+}
+
+.info-item svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.viaje-precio {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--divider);
+}
+
+.precio-label {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.precio-valor {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary-cyan);
+}
+
+.viaje-actions {
+  margin-top: auto;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.cta-section {
+  padding: var(--space-10) var(--space-4);
+  background: var(--bg-card);
+  border-top: 1px solid var(--divider);
+}
+
+.cta-card {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  padding: var(--space-8);
+  background: var(--bg-elevated);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.cta-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+  color: var(--text-primary);
+}
+
+.cta-card p {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-6);
+}
+
+.cta-actions {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: calc(var(--space-8) + 72px) var(--space-3) var(--space-8);
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .search-row {
+    grid-template-columns: 1fr;
+  }
+
+  .search-btn-group {
+    width: 100%;
+    height: auto;
+  }
+
+  .search-btn-group .btn {
+    flex: 1;
+  }
+
+  .viajes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-actions {
+    flex-direction: column;
+  }
+
+  .cta-actions .btn {
+    width: 100%;
+  }
+
+  .ruta-linea {
+    left: 11px;
+  }
+
+  .viaje-card {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .viaje-card {
+    padding: var(--space-4);
+  }
+
+  .search-card {
+    padding: var(--space-4);
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

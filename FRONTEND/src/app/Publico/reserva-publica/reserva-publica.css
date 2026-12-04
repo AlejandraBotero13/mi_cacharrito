@@ -1,0 +1,919 @@
+/* ========================================
+   RESERVA PÚBLICA - TERMINAL NOCTURNA
+   Usa variables del design system global (styles.css)
+   ======================================== */
+
+.loading-full {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  color: var(--text-muted);
+}
+
+.spinner-lg {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--divider);
+  border-top-color: var(--primary-cyan);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: var(--space-4);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.reserva-page {
+  min-height: 100vh;
+  background: var(--bg-night);
+}
+
+.reserva-header {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--divider);
+  padding: var(--space-4) var(--space-6);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.reserva-header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-volver {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: var(--transition-fast);
+  border: 1px solid var(--divider);
+}
+
+.btn-volver:hover {
+  background: var(--bg-elevated);
+  color: var(--primary-cyan);
+  border-color: var(--primary-cyan);
+}
+
+.viaje-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.viaje-numero {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.reserva-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+.reserva-grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.viaje-info-panel {
+  position: sticky;
+  top: 90px;
+}
+
+.info-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-6);
+  border: 1px solid var(--divider);
+}
+
+.info-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: var(--space-6);
+  color: var(--text-primary);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--divider);
+}
+
+.ruta-principal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.ruta-punto {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.punto-marcador {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 2px;
+  position: relative;
+}
+
+.punto-marcador.salida {
+  background: var(--primary-cyan);
+  box-shadow: 0 0 0 3px rgba(0, 242, 251, 0.2);
+}
+
+.punto-marcador.llegada {
+  background: var(--danger-red);
+  box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.2);
+}
+
+.ruta-linea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--space-3);
+}
+
+.linea-vertical {
+  width: 2px;
+  height: 40px;
+  background: var(--divider);
+  position: relative;
+}
+
+.linea-vertical::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--divider);
+  border: 2px solid var(--bg-card);
+}
+
+.bus-icon {
+  color: var(--primary-cyan);
+  background: rgba(0, 242, 251, 0.1);
+  padding: var(--space-2);
+  border-radius: 50%;
+  margin-top: -12px;
+  z-index: 1;
+}
+
+.punto-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.punto-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.punto-valor {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.info-detalles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--divider);
+}
+
+.detalle-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--divider);
+}
+
+.detalle-item svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.detalle-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.detalle-valor {
+  display: block;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+}
+
+.precio-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-4);
+  background: linear-gradient(135deg, rgba(0, 242, 251, 0.1) 0%, rgba(0, 242, 251, 0.05) 100%);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(0, 242, 251, 0.3);
+}
+
+.precio-label {
+  font-size: 0.875rem;
+  color: var(--primary-cyan);
+}
+
+.precio-valor {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary-cyan);
+}
+
+/* Panel de reserva */
+.reserva-panel {
+  position: sticky;
+  top: 90px;
+}
+
+.form-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-6);
+  border: 1px solid var(--divider);
+}
+
+.form-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: var(--space-6);
+  color: var(--text-primary);
+}
+
+.paso {
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--divider);
+}
+
+.paso:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.paso-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+}
+
+.paso-numero {
+  width: 28px;
+  height: 28px;
+  background: var(--primary-cyan);
+  color: var(--text-on-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.usuario-logueado {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--success-bg);
+  border: 1px solid rgba(57, 232, 120, 0.3);
+  border-radius: var(--radius-lg);
+}
+
+.usuario-avatar {
+  width: 44px;
+  height: 44px;
+  background: var(--primary-cyan);
+  color: var(--text-on-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.usuario-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.usuario-info strong {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+}
+
+.usuario-info span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.input-group {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.input-group .form-input {
+  flex: 1;
+}
+
+.loading-inline {
+  padding: var(--space-2);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.asientos-leyenda {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.leyenda-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.leyenda-color.disponible {
+  background: var(--seat-available-bg);
+  border: 2px solid var(--seat-available-border);
+}
+
+.leyenda-color.ocupado {
+  background: var(--seat-occupied-bg);
+  border: 2px solid var(--seat-occupied-bg);
+}
+
+.leyenda-color.seleccionado {
+  background: var(--seat-selected-bg);
+  border: 2px solid var(--seat-selected-bg);
+}
+
+/* Grid de asientos simple (fallback) */
+.asientos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.asiento-btn {
+  aspect-ratio: 1;
+  border: 2px solid var(--divider);
+  background: var(--seat-available-bg);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--seat-available-text);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.asiento-btn:hover:not(:disabled) {
+  border-color: var(--primary-cyan);
+  box-shadow: var(--shadow-glow);
+}
+
+.asiento-btn.disponible {
+  border-color: var(--seat-available-border);
+  background: var(--seat-available-bg);
+  color: var(--seat-available-text);
+}
+
+.asiento-btn.disponible:hover {
+  background: var(--bg-elevated);
+  border-color: var(--primary-cyan);
+}
+
+.asiento-btn.ocupado {
+  border-color: var(--seat-occupied-bg);
+  background: var(--seat-occupied-bg);
+  color: var(--seat-occupied-text);
+  cursor: not-allowed;
+}
+
+.asiento-btn.seleccionado {
+  border-color: var(--seat-selected-bg);
+  background: var(--seat-selected-bg);
+  color: var(--seat-selected-text);
+  box-shadow: var(--shadow-glow);
+}
+
+.asiento-seleccionado-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: rgba(0, 242, 251, 0.1);
+  border: 1px solid rgba(0, 242, 251, 0.3);
+  border-radius: var(--radius-lg);
+  color: var(--primary-cyan);
+  font-weight: 600;
+}
+
+.resumen-reserva {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--divider);
+}
+
+.resumen-item {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--divider);
+}
+
+.resumen-item:last-child {
+  border-bottom: none;
+}
+
+.resumen-item.total {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary);
+  padding-top: var(--space-3);
+  margin-top: var(--space-2);
+  border-top: 2px solid var(--divider);
+}
+
+.resumen-item span:first-child {
+  color: var(--text-muted);
+}
+
+.btn-confirmar {
+  margin-bottom: var(--space-3);
+}
+
+.terminos {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.terminos a {
+  color: var(--primary-cyan);
+}
+
+.reserva-exito {
+  text-align: center;
+  padding: var(--space-4);
+}
+
+.exito-icon {
+  color: var(--success-green);
+  margin-bottom: var(--space-4);
+}
+
+.reserva-exito h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.reserva-exito > p {
+  color: var(--text-muted);
+  margin-bottom: var(--space-6);
+}
+
+.reserva-detalle {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin-bottom: var(--space-6);
+  text-align: left;
+  border: 1px solid var(--divider);
+}
+
+.detalle-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--divider);
+}
+
+.detalle-row:last-child {
+  border-bottom: none;
+}
+
+.detalle-row span:first-child {
+  color: var(--text-muted);
+}
+
+.exito-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (max-width: 1024px) {
+  .reserva-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .viaje-info-panel {
+    position: static;
+  }
+
+  .reserva-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .asientos-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .info-card, .form-card {
+    padding: var(--space-4);
+  }
+
+  .reserva-header {
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+/* ========================================
+   VISUALIZACIÓN DEL BUS - TERMINAL NOCTURNA
+   ======================================== */
+
+.bus-visualizacion {
+  background: var(--bg-card);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6) var(--space-4);
+  margin-bottom: var(--space-4);
+  overflow-x: auto;
+  position: relative;
+}
+
+.bus-visualizacion::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-cyan), var(--success-green));
+}
+
+/* Frontal del bus */
+.bus-frontal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) var(--space-6);
+  margin: 0 calc(-1 * var(--space-4)) var(--space-4);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-card) 100%);
+  border: 1px solid var(--divider);
+  border-bottom: none;
+}
+
+.bus-parabrisas {
+  width: 60%;
+  height: 24px;
+  background: linear-gradient(180deg, rgba(0, 242, 251, 0.1) 0%, rgba(0, 242, 251, 0.05) 100%);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  border: 1px solid rgba(0, 242, 251, 0.3);
+  box-shadow: inset 0 2px 4px rgba(0, 242, 251, 0.1);
+}
+
+.bus-puerta-delantera {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 36px;
+  background: var(--bg-night);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  border: 1px solid var(--divider);
+}
+
+.puerta-label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Cabina del conductor */
+.bus-cabina {
+  display: flex;
+  gap: var(--space-2);
+  padding: 0 var(--space-2) var(--space-4);
+  margin-bottom: var(--space-2);
+  border-bottom: 2px dashed var(--divider);
+}
+
+.asiento-conductor {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(145deg, var(--bg-elevated) 0%, var(--bg-card) 100%);
+  border: 2px solid var(--divider);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3), 0 2px 4px rgba(0,0,0,0.2);
+  cursor: default;
+}
+
+.asiento-vacio {
+  width: 56px;
+  height: 56px;
+  background: transparent;
+}
+
+.asiento-conductor {
+  position: relative;
+}
+
+.conductor-nombre {
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--primary-cyan);
+  background: var(--bg-night);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--primary-cyan);
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-fast);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.asiento-conductor:hover .conductor-nombre {
+  opacity: 1;
+  visibility: visible;
+  bottom: -32px;
+}
+
+/* Área de asientos */
+.bus-asientos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+}
+
+.bus-fila {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bus-asiento {
+  width: 52px;
+  height: 52px;
+  border: 2px solid;
+  border-radius: var(--radius-lg);
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Estados de asientos - TERMINAL NOCTURNA */
+.bus-asiento.disponible {
+  background: var(--seat-available-bg);
+  border-color: var(--seat-available-border);
+  color: var(--seat-available-text);
+}
+
+.bus-asiento.disponible:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+  border-color: var(--primary-cyan);
+}
+
+.bus-asiento.disponible:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.bus-asiento.ocupado {
+  background: var(--seat-occupied-bg);
+  border-color: var(--seat-occupied-bg);
+  color: transparent;
+  cursor: not-allowed;
+}
+
+.bus-asiento.ocupado::after {
+  content: '🔒';
+  position: absolute;
+  font-size: 1rem;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.bus-asiento.seleccionado {
+  background: var(--seat-selected-bg);
+  border-color: var(--seat-selected-bg);
+  color: var(--seat-selected-text);
+  box-shadow: var(--shadow-glow), 0 0 15px rgba(0, 242, 251, 0.5);
+  transform: scale(1.08);
+  z-index: 10;
+}
+
+.bus-asiento:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Pasillo central */
+.bus-pasillo {
+  width: 32px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.pasillo-label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Parte trasera del bus */
+.bus-trasera {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-3) var(--space-6);
+  margin: var(--space-4) calc(-1 * var(--space-4)) calc(-1 * var(--space-4));
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+  border: 1px solid var(--divider);
+  border-top: none;
+}
+
+.bus-puerta-trasera {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 36px;
+  background: var(--bg-night);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  border: 1px solid var(--divider);
+  border-bottom: none;
+}
+
+.ubicacion-asiento {
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--primary-cyan);
+  margin-left: var(--space-2);
+  background: rgba(0, 242, 251, 0.1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(0, 242, 251, 0.3);
+}
+
+/* Responsive para la visualización del bus */
+@media (max-width: 768px) {
+  .bus-asiento {
+    width: 44px;
+    height: 44px;
+    font-size: 0.75rem;
+  }
+
+  .bus-pasillo {
+    width: 24px;
+  }
+
+  .asiento-conductor, .asiento-vacio {
+    width: 44px;
+    height: 44px;
+  }
+
+  .bus-frontal, .bus-trasera {
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .bus-parabrisas {
+    height: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bus-asiento {
+    width: 38px;
+    height: 38px;
+    font-size: 0.6875rem;
+  }
+
+  .bus-pasillo {
+    width: 18px;
+  }
+
+  .asiento-conductor, .asiento-vacio {
+    width: 38px;
+    height: 38px;
+  }
+
+  .bus-asientos {
+    gap: var(--space-1);
+  }
+
+  .bus-fila {
+    gap: var(--space-1);
+  }
+
+  .pasillo-label {
+    display: none;
+  }
+}

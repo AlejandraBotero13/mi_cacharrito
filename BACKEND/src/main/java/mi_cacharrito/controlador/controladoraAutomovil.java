@@ -6,6 +6,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -113,36 +115,27 @@ public class controladoraAutomovil {
     @GetMapping("/disponiblesPorFecha")
     public ResponseEntity<?> autosDisponiblesPorFecha(@RequestParam("fecha") String fecha) {
         LocalDate fechaBuscada = LocalDate.parse(fecha.trim());
-        List<Automovil> autos = repositorioAutomovil.findAll();
-        List<Automovil> disponibles = new ArrayList<>();
-        for (Automovil a : autos) {
-            List<Viaje> viajesEnFecha = repositorioViaje.findByAutomovilId(a.getId()).stream().filter(v -> v.getFecha().equals(fechaBuscada) && v.getEstado() == Viaje.EstadoViaje.activo).toList();
-            if (viajesEnFecha.isEmpty()) disponibles.add(a);
-        }
+        List<Automovil> disponibles = repositorioAutomovil.findDisponiblesPorFecha(fechaBuscada);
         return ResponseEntity.ok(disponibles);
     }
 
     @GetMapping("/enViaje")
     public ResponseEntity<?> autosEnViaje() {
-        List<Automovil> autos = repositorioAutomovil.findAll();
-        List<Automovil> enViaje = new ArrayList<>();
-        for (Automovil a : autos) {
-            List<Viaje> activos = repositorioViaje.findByAutomovilId(a.getId()).stream().filter(v -> v.getEstado() == Viaje.EstadoViaje.activo).toList();
-            if (!activos.isEmpty()) enViaje.add(a);
-        }
+        List<Automovil> enViaje = repositorioAutomovil.findEnViaje();
         return ResponseEntity.ok(enViaje);
     }
 
     @GetMapping("/estadoPorFecha")
     public ResponseEntity<?> estadoAutosPorFecha(@RequestParam("fecha") String fecha) {
         LocalDate fechaBuscada = LocalDate.parse(fecha.trim());
-        List<Automovil> autos = repositorioAutomovil.findAll();
+        List<Automovil> enViaje = repositorioAutomovil.findEnViajePorFecha(fechaBuscada);
+        Set<Integer> idsEnViaje = enViaje.stream().map(Automovil::getId).collect(Collectors.toSet());
+        List<Automovil> todos = repositorioAutomovil.findAll();
         List<Map<String, Object>> resultado = new ArrayList<>();
-        for (Automovil a : autos) {
-            List<Viaje> viajesEnFecha = repositorioViaje.findByAutomovilId(a.getId()).stream().filter(v -> v.getFecha().equals(fechaBuscada) && v.getEstado() == Viaje.EstadoViaje.activo).toList();
+        for (Automovil a : todos) {
             Map<String, Object> item = new HashMap<>();
             item.put("id", a.getId());
-            item.put("estado", viajesEnFecha.isEmpty() ? "Disponible" : "En viaje");
+            item.put("estado", idsEnViaje.contains(a.getId()) ? "En viaje" : "Disponible");
             resultado.add(item);
         }
         return ResponseEntity.ok(resultado);

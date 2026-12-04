@@ -40,6 +40,7 @@ export class Reservas implements OnInit {
   );
 
   adminLogueado: { id: number; nombre: string } | null = null;
+  modalVisible = signal(false);
 
   constructor(
     private reservaServ: ReservaServ,
@@ -53,9 +54,8 @@ export class Reservas implements OnInit {
   }
 
   listar(): void {
-    const pagina = this.paginaActual();
     this.reservaServ.listar().subscribe({
-      next: data => { this.reservas.set(data); this.paginaActual.set(pagina); },
+      next: data => { this.reservas.set(data); },
       error: err => alert('Error al listar: ' + (err.error || err.message))
     });
   }
@@ -69,13 +69,20 @@ export class Reservas implements OnInit {
     this.usuarioNoEncontrado = false;
     this.asientosDisponibles.set([]);
     this.cargarViajes();
-    const modal = document.getElementById('modalReserva');
-    if (modal) modal.style.display = 'flex';
+    this.modalVisible.set(true);
   }
 
   cerrarModal(): void {
-    const modal = document.getElementById('modalReserva');
-    if (modal) modal.style.display = 'none';
+    this.modalVisible.set(false);
+  }
+
+  asientosDisponiblesPorViaje(viajeId: number): number[] {
+    return this.asientosDisponibles();
+  }
+
+  seleccionarAsiento(viajeId: number, asiento: number): void {
+    this.idViaje = viajeId;
+    this.numAsiento = asiento;
   }
 
   cargarViajes(): void {
